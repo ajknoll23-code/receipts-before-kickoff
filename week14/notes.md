@@ -17,3 +17,4 @@ Post: [Week 14 Rankings Are In: IDP, Offense, and a Scorecard I'm Publishing](ht
   after the Dec 11 updates: 333 players across DL, LB, DB, QB, RB, WR, TE.
 - Week 14 games run Dec 11–15, 2026. Grades will be added after the week
   completes (about Dec 16) and summarized in `../scorecard.md`.
+- **Corrected Dec 15, 2026:** Aaron Rodgers was cut and has been removed from the Week 14 projections. Mason Rudolph is shown as Pittsburgh's starter, QB25 at 9.32 points. The board now lists 332 players.
