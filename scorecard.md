@@ -15,6 +15,13 @@ the same scoring — a ranking anyone can reproduce.
 | 14 | RB | 6.87 | 7.13 | 4/12 | 4/12 | FINAL |
 | 14 | WR | 5.64 | 6.23 | 7/12 | 5/12 | FINAL |
 | 14 | TE | 3.41 | 3.47 | 5/12 | 5/12 | FINAL |
+| 15 | DL | 5.75 | 5.74 | 1/12 | 1/12 | FINAL |
+| 15 | LB | 3.43 | 3.61 | 7/12 | 7/12 | FINAL |
+| 15 | DB | 3.73 | 4.00 | 4/12 | 2/12 | FINAL |
+| 15 | QB | 7.78 | 8.11 | 6/12 | 6/12 | FINAL |
+| 15 | RB | 5.12 | 5.36 | 6/12 | 5/12 | FINAL |
+| 15 | WR | 6.17 | 6.29 | 3/12 | 4/12 | FINAL |
+| 15 | TE | 3.69 | 3.69 | 4/12 | 4/12 | FINAL |
 
 Historical-replay results used to make model decisions are described in
 the publication; they are not part of this prospective scorecard.
