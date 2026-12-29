@@ -375,8 +375,8 @@ QB bP4KN /5/, RB UcpsX /6/, WR VGJ0S /4/, TE 5mnQ6 /4/,
 DL XiNpK /3/, DB ZacNm /2/; LB unchanged at giXnU /3/.
 
 The two pinned public files for the Week 17 article are:
-- https://raw.githubusercontent.com/ajknoll23-code/receipts-before-kickoff/main/week17/week17-public-offense.csv
-- https://raw.githubusercontent.com/ajknoll23-code/receipts-before-kickoff/main/week17/week17-public-idp-tackle-heavy.csv
+- https://raw.githubusercontent.com/ajknoll23-code/receipts-before-kickoff/d950aa3702e820be17ee481e0b1a18109ec75b60/week17/week17-public-offense.csv
+- https://raw.githubusercontent.com/ajknoll23-code/receipts-before-kickoff/d950aa3702e820be17ee481e0b1a18109ec75b60/week17/week17-public-idp-tackle-heavy.csv
 
 Grade the public article against those two files only.
 `forecasts.csv` in this folder is the legacy LOG-scored board
