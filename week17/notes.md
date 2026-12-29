@@ -82,6 +82,51 @@ board and is unchanged.
 - `week17-public-idp-tackle-heavy.csv` — 150 players (50 each DL, LB, DB).
   SHA-256: c586386967e6de02d3adc899f6179068dbf6b491ff3f929b9f8e36002ce01c34
 
+## Offense half-PPR correction, Dec 29, 2026
+
+Applied Dec 29, 2026, before kickoff, with Aaron's approval.
+Verification on Dec 29 proved the public offense board published up
+to that point (including the `week17-public-offense.csv` added above,
+SHA-256 8ff081937814216e7d6bae65295ba08e54895c5232f404b98fc143ba1c93c048)
+carried `log_offense` values — Aaron's LOG league preset (half-PPR
+plus 0.2 points per carry plus tiered yardage bonuses) — under a
+half-PPR label: all 186 offensive values matched the LOG file, and
+Chuba Hubbard's cited last-4 average of 28.62 reproduces exactly
+under `log_offense`, while the same window under the public preset
+is 22.73 (Weeks 13–16: 11.20, 38.50, 24.50, 16.70).
+
+The correction: every offensive player's scoring inputs were
+recomputed from nflverse under `offense_benchmark_half_ppr` (the
+frozen public preset: 0.5 per reception, no per-carry points, no
+yardage bonuses) and the unchanged pipeline was re-run with the
+model's weights, factors, eligibility rules, injury overrides and
+next-man-up settings exactly as they produced the prior board (new
+builder `build_public_offense.py`; a control run under `log_offense`
+first reproduced the prior board's 185 pipeline rows cell-for-cell).
+The only change is the offense scoring preset. Archived as
+week17-immutable-halfppr-correction-dec29. `week17-public-offense.csv`
+was replaced with the corrected file (186 players: 36 QB; 50 each
+RB, WR, TE); its SHA-256 at the time was
+62b6ad3978922729f003352a13250edea0743f34829fce854eded294ff65c4b5.
+The public IDP file was unchanged.
+
+- Will Howard's inserted first-time-starter row was also
+  LOG-derived; recomputed with half-PPR inputs under the same
+  Dec 23 per-snap method he moved from 13.01 to 12.03 (QB26).
+- Corrected leaders: QB Josh Allen 26.88, RB Jahmyr Gibbs 26.73
+  (Q, hip), WR Jaxon Smith-Njigba 21.05, TE Brock Bowers 14.02;
+  Hubbard stays RB2 at 23.77 (last-4 22.73).
+- Top-50 membership changes vs the LOG board: RB Chris Brooks in,
+  Jawhar Jordan out; WR Romeo Doubs in, DeMario Douglas out. QB and
+  TE membership unchanged.
+- Designations: 30 Questionable, 0 Doubtful across the full board,
+  unchanged. Gate: scoring audit 30 of 30, validator 0 hard
+  failures. The IDP board was byte-identical to the LB
+  form-adoption archive; no injury override changed. The WR
+  reversion deflations (Tee Higgins, Marvin Harrison Jr.) were left
+  untouched as a separate pending decision, as were the QB starter
+  questions addressed in the next section.
+
 ## QB starter correction, Dec 29, 2026
 
 Applied Dec 29, 2026, before kickoff, with Aaron's approval, against
@@ -121,3 +166,87 @@ Board total is now 339 players; designations 31 Questionable,
 - Nobody fell out of the QB table (36 -> 39, cap 50). Full
   derivations and the audit trail are in the archive's
   correction-note.md.
+
+## WR reversion correction, Dec 29, 2026
+
+Applied Dec 29, 2026, before kickoff, with Aaron's approval and his
+condition that every wide receiver the reversion rule touched be
+audited, not only the two names already noticed.
+`week17-public-offense.csv` is replaced with the WR-corrected file
+(189 players: 39 QB; 50 each RB, WR, TE), archived as
+week17-immutable-wr-correction-dec29. It supersedes the QB-corrected
+file (SHA-256:
+422d3ec5cd3954a51036ac7f6d0d0ec854d2821eccc1328b4ae6ffdd0f341cca).
+New SHA-256:
+45e6b628dc690618060af8d60b3827e07d24d727bf01e47d2641b8ec122c6aeb
+The public IDP file is unchanged (SHA-256 c5863869... as above).
+Board total stays 339 players; designations 31 Questionable,
+0 Doubtful. Gate: scoring audit 30 of 30, validator 0 hard failures.
+
+The audit scanned all 159 eligible WRs in the pool; 18 carried a
+reversion deflation. Restored — the reversion factor set to 1.0 in
+the unchanged pipeline, model frozen, every other input untouched:
+
+- Tee Higgins (CIN) 6.43 -> 12.86, WR47 -> WR11. Deflated 0.50 by
+  Colbie Young (7 catches on 10 targets all season, 0.301 snap
+  share) against Higgins' own 0.792 season / 0.757 recent snap
+  share. The 13.2 figure cited at approval was the verification's
+  estimate from the earlier LOG-scored board; the exact factor-1.0
+  pipeline value on this half-PPR board is 12.86 (base 13.56).
+- Marvin Harrison Jr. (HOU) 4.10 -> 8.20, enters the Top 50 at
+  WR36. Deflated 0.50 by Kayshon Boutte, whose own last-4 snap
+  share is 0.310 after missing Weeks 12-15, against Harrison's
+  0.633 recent share. The 8.65 cited at approval is his
+  pre-shrinkage base; the exact pipeline projection is 8.20.
+- Jordan Addison (MIN) 4.02 -> 8.03, enters at WR39. Deflated 0.50
+  by Myles Price (0.239 season snap share; expected share on this
+  board 0.1575) against Addison's 0.850 season share. Found by the
+  full audit — not one of the two names Aaron started with.
+- Adonai Mitchell and Romeo Doubs fall out of the WR Top 50;
+  Devaughn Vele is the new WR50 at 6.41.
+
+Reviewed and kept — the deflation stands (15):
+
+- Stefon Diggs (0.846, by Antonio Williams): mild ratio cut, not
+  the floor; the reverter is a genuine producer (50 catches).
+- Ted Hurst III (0.511, by Chris Godwin Jr.): the reverter is a
+  genuine established starter (0.748 season snap share, 44
+  catches) reclaiming his role — the guard working as designed.
+- Xavier Restrepo (0.50, by Chimere Dike): his own role is a
+  mid-season fill-in's (0.428 season share); his undeflated value
+  is also below the Top-50 cutoff.
+- Calvin Ridley (0.616, by Dike): not the floor; his own role is
+  part-time (0.474 season share, 19 catches).
+- Josh Cameron (0.50, by Parker Washington): the reverter is
+  Jacksonville's top-volume starter (96 targets, 0.741 share)
+  returning; Cameron is the fill-in.
+- Brian Thomas Jr. (0.746, by Washington): mild cut; his own
+  production collapsed (17 catches, base 2.84).
+- Cody White (0.50, by Myles Price): fringe himself (0.277 season
+  share, 13 catches).
+- Jalen McMillan (0.50, by Godwin): fringe role (0.255 share,
+  5 catches); reverter a genuine starter.
+- Andrei Iosivas (0.50, by Tee Higgins): deflated by the genuine
+  returning starter — the designed case.
+- Colbie Young (0.642, by Higgins): same designed case.
+- Dyami Brown (0.50, by Antonio Williams): fringe own role (0.414
+  share, 10 catches); reverter genuine.
+- Chris Blair (0.50, by Jahan Dotson): fringe (0.314 share,
+  8 catches); Dotson a genuine starter (0.759 share).
+- Deion Burks (0.50, by Alec Pierce): flagged — Pierce has played
+  only 2 games all season, but Burks is fringe himself (0.339
+  share, 10 catches; undeflated about 1.1), so the deflation
+  stands.
+- Elijah Moore (0.50, by Dontayvion Wicks): fringe own role
+  (0.281 share, 9 catches).
+- Dareke Young (0.50, by Jack Bech): deep fringe (4 targets,
+  2 catches all season).
+
+Also with this correction, the QB chart (bP4KN) was republished at
+version /4/ so the backup and conditional designations from the QB
+correction above are visible in the public table itself: Will
+Howard and Andy Dalton show as Backup, Cade Klubnik as Conditional
+(starts only if Smith is out), Geno Smith as Questionable. The WR
+chart (VGJ0S) is at version /3/ with the corrected table and the RB
+chart (UcpsX) at version /4/ with its unchanged table. Full audit
+detail is in the archive's correction-note.md.
