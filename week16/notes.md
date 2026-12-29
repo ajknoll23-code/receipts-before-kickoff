@@ -26,3 +26,29 @@
   numbers differ between the two surfaces by design.
 - Grades will be added after the week completes and summarized in
   `../scorecard.md`.
+
+## Correction — Dec 29, 2026
+
+- The `forecasts.csv` committed on Dec 23, 2026 held the Tuesday
+  board in the model's LOG scoring systems (LOG IDP and log_offense,
+  335 players). That file has been replaced. The scoring description
+  in the bullet above applied to that superseded file only.
+- The board of record for Week 16 is the final public board behind
+  the published Substack rankings charts, including the Dec 25, 2026
+  injury-report updates: 332 players (32 QB, 50 each at RB, WR, TE,
+  DL, LB and DB), with offense projections under the public half-PPR
+  preset and IDP projections under the public tackle-heavy preset.
+  `forecasts.csv` now carries that board, and every projection in it
+  was verified row by row against the projections the Week 16 grades
+  were computed from.
+- The Week 16 results grades in `grades.csv` (326 players) were
+  computed against this final public board, not against the Tuesday
+  LOG board.
+- Six players on the board never took the field and were removed
+  from grading under Aaron's rules, each verified two ways — on his
+  team's official inactive list and with zero snaps in the final
+  snap counts: Chase Brown (RB, CIN), Darren Waller (TE, CAR),
+  Pat Freiermuth (TE, PIT), Michael Mayer (TE, LV), Jeremy Chinn
+  (DB, LV) and Travis Hunter (DB, JAX). They remain in
+  `forecasts.csv` because they were on the published board; they are
+  simply not graded.
