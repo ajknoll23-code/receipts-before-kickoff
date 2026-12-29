@@ -250,3 +250,64 @@ Howard and Andy Dalton show as Backup, Cade Klubnik as Conditional
 chart (VGJ0S) is at version /3/ with the corrected table and the RB
 chart (UcpsX) at version /4/ with its unchanged table. Full audit
 detail is in the archive's correction-note.md.
+
+## Chase Brown correction, Dec 29, 2026 (Aaron's direction)
+
+Open correction note. The Week 17 board carried Chase Brown (CIN)
+as Out and off the rankings, on a manual override sourced to
+Sleeper's Dec 29 cross-check and his Week 16 DNP. Aaron checked
+the Bengals' official Week 17 injury report himself and directed
+the correction.
+
+Findings, from the page itself (bengals.com, "Bengals Ravens
+Injury Report Week 17", last updated Monday, Dec. 28, 2026;
+Monday was a walkthrough, so the report is an estimation): Brown
+(ankle) is listed as a FULL participant and Perine (knee) as
+LIMITED; neither carries a game designation (the column is blank
+for both, and for every player).
+
+Provenance of the Out: Sleeper's record carries no week or game
+context for the status. In the cached player file fetched
+Dec 29, 2026, Brown's injury_status is "Out" with body part
+Ankle, notes "Sprain", injury_start_date null and
+practice_participation null; player status is Active, not IR,
+and Sleeper publishes no per-player timestamp for injury_status
+(the only timestamp, news_updated, is a Dec 28 news item).
+Sleeper's Week 16 cross-check (Dec 22) had Brown merely
+Questionable; he practiced fully, was a late scratch and did not
+play in Week 16. Nothing in Sleeper's data ties the Out to
+Week 17; it is a Week 16 carryover, and the Bengals' official
+report supersedes it.
+
+Correction: Brown's override was replaced, not deleted — now
+Questionable with the note "full practice Dec 28 (Bengals Week
+17 report), no game designation yet; late scratch in Week 16
+after full practices". Restored through the unchanged pipeline
+under the public half-PPR preset at RB25, 10.38 (base 10.37,
+season 10.94 PPG, last-4 12.47, expected snap share 0.5425,
+opponent Baltimore). He displaces AJ Dillon from the RB Top 50;
+Austin Ekeler is the new RB50 at 4.86. D'Andre Swift moved
+15.06 to 15.05 on the position shrinkage mean; no other value
+changed. Board stays 339 players; designations are now
+32 Questionable, 0 Doubtful.
+
+Perine, both scenarios: his board value stays the Brown-active
+number, 8.71 at RB29 (base 9.076, unchanged with Brown in the
+pool; RB next-man-up is disabled in the model). A Brown-out
+scenario, computed with the model's own next-man-up machinery
+(top1, starter threshold 0.35, strength 0.25, cap 1.5) in a
+separate scenario run — Brown vacates his 0.5425 role share to
+Perine as the top beneficiary, expected share 0.96, factor
+1.3249 — prices Perine at 11.53. The scenario figure sits in
+Perine's board-row note ("If Brown is out: ~11.53"); it is a
+presentation scenario, not a model change and not his board
+value.
+
+The board is frozen pending Wednesday's final injury report,
+which settles how the Substack draft presents the Cincinnati
+backfield. Archive of record:
+board-archive/week17-immutable-brown-correction-dec29. The RB
+chart (UcpsX) was republished in place at version /5/ and
+verified cell for cell; no other chart changed. The corrected
+public offense file's SHA-256 is
+7a778986baa13205606c441e4f21fbb14d3a9e601254f22384a563b0ad2c0784.
