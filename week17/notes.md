@@ -311,3 +311,167 @@ chart (UcpsX) was republished in place at version /5/ and
 verified cell for cell; no other chart changed. The corrected
 public offense file's SHA-256 is
 7a778986baa13205606c441e4f21fbb14d3a9e601254f22384a563b0ad2c0784.
+
+## Full-pool reversion audit, Dec 29, 2026 (Aaron's approval)
+
+Open correction note. After the WR correction above, Aaron
+approved extending the same standard to the full eligible pool at
+every position: audit every role-reversion deflation (board and
+pool rows), restore only documented defects, model frozen,
+document each correction. The audit reviewed 73 cases; 22 were
+defects and were restored with the reversion factor forced to
+1.0 in the unchanged pipeline (an unavailable or non-comparable
+returner, or a deflation contradicting the player's own snap
+share). The other 51 were reviewed and kept, including all 15
+WR-round keeps. These 22 restorations are in addition to, and do
+not overlap, the three WR restorations in the WR correction
+above (Higgins, Harrison Jr., Addison): the 22 are at TE, DL
+and DB.
+
+Restorations on the published board: Tyler Warren (IND TE)
+4.09 -> 8.17 (TE28 -> TE8; returner Mo Alie-Cox on IR since
+Nov 14, 4 catches all season); Tyler Higbee (LA TE) 2.50 ->
+4.62 (TE39 -> TE26; Terrance Ferguson on season-ending IR);
+Nnamdi Madubuike (BAL DL) 7.15 -> 9.93 (DL33 -> DL5; Trey
+Hendrickson, an edge, out for the season); Bryan Cook (CIN DB)
+9.62 -> 10.52 (DB20 -> DB14; Jalen Davis waived to the practice
+squad, no elevation); Derwin James (LAC DB) restored from
+outside the Top 50 to DB8 at 11.06 (an overlapping-spells
+artifact from his own return); Ethan Burke, DJ Wonnum and
+Zion Young entered the DL Top 50; Brandon Jones and Talanoa
+Hufanga entered the DB Top 50; 13 further restorations were
+pool-only. The complete case table — every deflated player,
+returner, roster evidence, verdict, old and final values — is
+the correction ledger: board-archive/
+week17-immutable-reversion-audit-dec29/reversion-audit.md.
+
+Same step, on dated Week 17 reporting: Bijan Robinson (ATL RB)
+and Drake London (ATL WR) were restored as Questionable — their
+Outs were Week 16 carryovers in the injury feed, and Atlanta's
+coach said on Dec 28 both are day-to-day and play if healthy
+(Robinson RB10 at 15.18; London WR20 at 11.23). J.J. McCarthy
+(NYG QB) was removed after fracturing his right thumb on
+Dec 28 (out for Week 17 and likely beyond); Jameis Winston is
+the verified Week 17 starter and the pipeline's own next-man-up
+machinery repriced him to 7.29. QB chart labels were added for
+the remaining backups (Murray, Mariota, Flacco) and starters
+(Winston, McKee). Dallas Goedert (PHI TE) stays off the board
+under the eligibility rule (1 game in Philadelphia's last four;
+TE returner admission is off) — the same designed outcome as
+Cole Loveland, not a stale exclusion.
+
+The board of record after this correction is the 338-player
+board archived as board-archive/
+week17-immutable-reversion-audit-dec29: 338 players (38
+quarterbacks across 32 teams; Top 50 at RB, WR, TE, DL, LB,
+DB), 33 Questionable, 0 Doubtful. Gate clean (scoring audit
+0 synthetic failures, validator 0 hard failures). The public
+files were replaced with that board: `week17-public-offense.csv`
+SHA-256 93884a8c5d4067c0cde09dbe0b135c8121c5ce78efc5b1cb51c184bda13ae913
+and `week17-public-idp-tackle-heavy.csv` SHA-256
+3091cbb7516cc4edc1b915c1c136c3c3dec1c8531ac6db5a3af5ad9267cba8a7.
+Charts republished in place and verified cell for cell:
+QB bP4KN /5/, RB UcpsX /6/, WR VGJ0S /4/, TE 5mnQ6 /4/,
+DL XiNpK /3/, DB ZacNm /2/; LB unchanged at giXnU /3/.
+
+The two pinned public files for the Week 17 article are:
+- https://raw.githubusercontent.com/ajknoll23-code/receipts-before-kickoff/main/week17/week17-public-offense.csv
+- https://raw.githubusercontent.com/ajknoll23-code/receipts-before-kickoff/main/week17/week17-public-idp-tackle-heavy.csv
+
+Grade the public article against those two files only.
+`forecasts.csv` in this folder is the legacy LOG-scored board
+(336 players, log_offense and LOG IDP presets); it must not be
+used to grade the public article.
+
+## Opportunity audit, Dec 29, 2026 (Aaron's direction)
+
+Open correction note. ChatGPT's final review verified all 338
+published rows against the public files above and asked for the
+mirror-image check on the next-man-up rule that grants extra
+snaps to replacements. Every player with a next-man-up
+multiplier above 1.05 (15 players: 12 on the boards, 3 in the
+pool) was reviewed for role comparability (position and
+alignment) and share evidence. Twelve boosts are valid
+like-for-like replacement gains and stand, including Jameis
+Winston's repricing to a full share as the designated starter
+and Cade Klubnik's if-starting number, which Aaron had already
+approved as a manual carry. Three were documented input defects
+and were corrected by voiding the multiplier inside the
+unchanged pipeline (factor forced to 1.0; model frozen; a
+control run first reproduced the reversion-audit board exactly,
+and the patched run changed exactly three values across all
+surfaces, with no Top 50 membership changes):
+
+- Kyle McCord (MIA QB) 17.47 -> 13.98 (QB11 -> QB24). The 1.25
+  boost from Malik Willis double-counted a full game: his base
+  is a per-game-played rate built on five appearances, every one
+  a 100%-snap start (nflverse snap counts, Weeks 10-14), and the
+  factor's denominator (team-game role share 0.5) only dipped
+  because Willis played the other two team games. No volume
+  increase exists above a 100% share.
+- Laiatu Latu (IND DE) 8.94 -> 8.35 tackle-heavy (DL14 ->
+  DL22); 10.86 -> 10.13 LOG. The vacated share was Grover
+  Stewart's — an interior nose tackle placed on injured reserve
+  (calf). His interior snaps went to Tim Smith (first career
+  start, Week 16), Kevin Givens and Adetomiwa Adebawore; Latu
+  stayed at right defensive end (Colts Week 17 depth chart).
+- DeForest Buckner (SF DT) 9.21 -> 8.21 tackle-heavy (DL11 ->
+  DL23); 11.04 -> 9.85 LOG. The vacated share was Romello
+  Height's — an edge rusher out with an MCL sprain. San
+  Francisco's named next men up at the edge are Khalid Kareem
+  and Ogbo Okoronkwo (49ers.com, Dec 28); Buckner is the
+  starting right defensive tackle, and the distribution handed
+  the edge's share to the largest interior role.
+
+Derwin James's and Nnamdi Madubuike's expected-share metadata
+was checked and is not stale: expected_snap_share is the
+team-game role share (missed games count as zero — James
+0.635 x 2/4 = 0.3175, Madubuike 0.693 x 3/4 = 0.52), it never
+enters their points values, and both restored values were
+recomputed by a full pipeline re-run in the reversion audit.
+A starter coverage report (Dallas Goedert, the Philadelphia
+running backs, Easton Mascarenas-Arnold, Smael Mondon Jr.,
+Justin Strnad, Akeem Davis-Gaither) found no further input
+defects: each exclusion or below-cutoff finish traces to the
+frozen eligibility rule or the adopted linebacker blend on
+current inputs. The full multiplier table, evidence and
+coverage report are in the archive's opportunity-audit.md.
+
+The board of record is now the 338-player board archived as
+board-archive/week17-immutable-opportunity-audit-dec29: 338
+players (38 quarterbacks, 32 teams), 33 Questionable,
+0 Doubtful — counts unchanged. Gate clean (scoring audit
+0 synthetic failures, validator 0 hard failures, same 4 benign
+flags). `week17-public-offense.csv` is replaced; its SHA-256 is
+c56a543479e665471403bd35ce6a6680cf5b4681a10a824e41fe2fe1c71693b9.
+`week17-public-idp-tackle-heavy.csv` is replaced; its SHA-256
+is e2cfd02419d2c4157cb345e71582b16761b6b5bde1b702aa8dcd5aae092633d6.
+Charts: QB republished at bP4KN /6/ and DL at XiNpK /4/, both
+verified cell for cell from their public data.csv; all other
+charts unchanged (RB UcpsX /6/, WR VGJ0S /4/, TE 5mnQ6 /4/,
+LB giXnU /3/, DB ZacNm /2/). The pinned-file links and the
+legacy forecasts.csv warning in the reversion-audit section
+above apply unchanged.
+
+Gradeable board (Aaron's QB grading policy, Dec 29, 2026):
+confirmed backups are separated from the gradeable rankings
+before kickoff. Their full-game projections remain visible as
+conditional values, but they do not count toward projection
+accuracy unless the player is designated the starter and that
+forecast is archived before his game. Conditional-only rows on
+this frozen board: Andy Dalton (ATL, QB15, 16.30 — backup,
+Daniel Jones starts), Cade Klubnik (NYJ, QB5, 20.29 —
+conditional, starts only if Geno Smith is out), Will Howard
+(PIT, QB28, 12.03 — backup, Drew Allar starts), Marcus Mariota
+(WAS, QB36, 5.60 — backup, Jayden Daniels starts), Kyler
+Murray (MIN, QB37, 4.91 — backup, Kirk Cousins starts) and
+Joe Flacco (CIN, QB38, 0.49 — backup, Joe Burrow starts).
+The gradeable Jets row is Geno Smith (QB27, 12.10,
+Questionable). Every other ranked player at every position is
+gradeable under the existing rules, including the two-signal
+pre-game inactive removal. If Wednesday or Thursday news
+designates a conditional-only player as the starter before his
+game, that designation and his forecast will be archived at
+that time and he joins the gradeable board. A designated
+starter who plays poorly, is hurt midgame, or loses his job
+midgame is an owned miss — no exclusions.
