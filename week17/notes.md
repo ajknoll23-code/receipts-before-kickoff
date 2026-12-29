@@ -66,3 +66,18 @@ archived as week17-immutable-lb-form-adoption-dec29).
 - Every other position is unchanged from the injury-corrected board
   above. The LB form-weight shadow stays registered and keeps
   logging prospectively; adoption does not deregister it.
+
+## Public board files added, Dec 29, 2026
+
+Added Dec 29, 2026 (before kickoff), at the request of a prepublication
+audit: the two public board files for Week 17, copied byte-for-byte from
+the archived board of record
+(week17-immutable-lb-form-adoption-dec29). These are the public board of
+record: half-PPR offense and tackle-heavy IDP, 336 players total,
+archived Dec 29, 2026. `forecasts.csv` above remains the LOG-scored
+board and is unchanged.
+
+- `week17-public-offense.csv` — 186 players (36 QB; 50 each RB, WR, TE).
+  SHA-256: 8ff081937814216e7d6bae65295ba08e54895c5232f404b98fc143ba1c93c048
+- `week17-public-idp-tackle-heavy.csv` — 150 players (50 each DL, LB, DB).
+  SHA-256: c586386967e6de02d3adc899f6179068dbf6b491ff3f929b9f8e36002ce01c34
