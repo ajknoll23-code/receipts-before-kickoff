@@ -46,3 +46,23 @@ week17-immutable-injury-correction-dec29-final).
   ahead of Mitchell Evans). A few DL and LB projections moved 0.01 on
   the shrinkage pool mean. Questionable designations in this file now
   total 30, with 0 Doubtful.
+
+## LB form-weight adoption, Dec 29, 2026 (before kickoff)
+
+Aaron decided on Dec 29, 2026 to adopt the LB form weight into
+production for Week 17, ahead of the LB form-weight shadow's formal
+read. The shadow was frozen the same day (season 0.80 / form 0.20 /
+opportunity 0.00, form window 4) with its first formal read set at
+10+ graded weeks; Aaron overrode that wait and adopted it now. The
+model's LB weights in model.json are now season 0.80 / form 0.20 /
+opportunity 0.00. The board was rebuilt through the same pipeline
+and re-gated (scoring audit 30 of 30, validator 0 hard failures;
+archived as week17-immutable-lb-form-adoption-dec29).
+
+- Only the LB rows in this file changed. Danny Stutsman (NO) enters
+  the Top 50 at LB50 and Drake Thomas (SEA) drops out. Bryce
+  Boettcher (IND) rises from LB50 at 8.96 to LB36 at 10.23, and
+  Blake Cashman (MIN) stays LB1, moving from 18.74 to 18.94.
+- Every other position is unchanged from the injury-corrected board
+  above. The LB form-weight shadow stays registered and keeps
+  logging prospectively; adoption does not deregister it.
