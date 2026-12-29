@@ -16,3 +16,33 @@
   between the two surfaces by design.
 - Grades will be added after the week completes and summarized in
   `../scorecard.md`.
+
+## Correction, Dec 29, 2026 (before kickoff)
+
+The forecasts above were corrected on Dec 29, 2026, before any Week 17
+game, after Aaron handed over a Week 17 confirmed-injury-absences file
+and directed that everyone in it come off the rankings. The board was
+rebuilt through the same pipeline and re-gated (scoring audit 30 of
+30, validator 0 hard failures; archived as
+week17-immutable-injury-correction-dec29-final).
+
+- Removed from the rankings under Sections 1 and 2 of Aaron's file:
+  Jeremiah Trotter Jr. (PHI LB, torn ACL), who stood at LB20 in this
+  file and is now out, with Bryce Boettcher (IND) entering at LB50.
+  Maliek Collins (CLE DL, Achilles) and Romello Height (SF DL, MCL)
+  were also removed; both were in the model's eligible pool below the
+  DL Top 50, so they did not appear in this file. Every other name in
+  Sections 1 and 2 was checked against the board and was not in it.
+- Removed per Aaron's direct instruction on Dec 29, 2026 (Section 3 of
+  his file): Luke Schoonmaker (DAL TE), Alex Singleton (DEN LB),
+  Drake Maye (NE QB), and Kenneth Gainwell (TB RB). None of the four
+  appeared in this file. Mason Rudolph (PIT QB, also Section 3) was
+  already off the board from the morning refresh and stays off.
+- Knock-on changes inside this file: with Collins and Height out, the
+  model's defensive-line next-man-up adjustment raised Mason Graham
+  (CLE) from 9.47 to 10.60 and DeForest Buckner (SF) from 9.85 to
+  11.04. Schoonmaker's removal from the tight-end pool moved nine TE
+  projections up 0.01 each and swapped TE34 and TE35 (Charlie Kolar
+  ahead of Mitchell Evans). A few DL and LB projections moved 0.01 on
+  the shrinkage pool mean. Questionable designations in this file now
+  total 30, with 0 Doubtful.
