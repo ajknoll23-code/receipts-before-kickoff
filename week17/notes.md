@@ -81,3 +81,43 @@ board and is unchanged.
   SHA-256: 8ff081937814216e7d6bae65295ba08e54895c5232f404b98fc143ba1c93c048
 - `week17-public-idp-tackle-heavy.csv` — 150 players (50 each DL, LB, DB).
   SHA-256: c586386967e6de02d3adc899f6179068dbf6b491ff3f929b9f8e36002ce01c34
+
+## QB starter correction, Dec 29, 2026
+
+Applied Dec 29, 2026, before kickoff, with Aaron's approval, against
+the Dec 27-28 team announcements. `week17-public-offense.csv` is
+replaced with the QB-corrected file (189 players: 39 QB; 50 each RB,
+WR, TE), archived as week17-immutable-qb-correction-dec29. It
+supersedes the Dec 29 half-PPR corrected file (SHA-256:
+62b6ad3978922729f003352a13250edea0743f34829fce854eded294ff65c4b5).
+New SHA-256:
+422d3ec5cd3954a51036ac7f6d0d0ec854d2821eccc1328b4ae6ffdd0f341cca
+The public IDP file is unchanged (SHA-256 c5863869... as above).
+Board total is now 339 players; designations 31 Questionable,
+0 Doubtful. Gate: scoring audit 30 of 30, validator 0 hard failures.
+
+- Drew Allar (PIT) added as the named Week 17 starter, QB12 at
+  17.44. Derivation (Aaron's Dec 23 per-snap first-time-starter
+  method, half-PPR inputs): league QB prior re-derived and confirmed
+  at 7,795.80 points on 31,233 snaps = 0.249601 per snap over
+  player-weeks with a QB stats row, Weeks 1-16; Allar's only sample
+  is his Week 16 relief appearance (10 snaps, 6.78 points); shrunk
+  rate (6.78 + 200 x 0.249601) / 210 = 0.270001; Pittsburgh QB volume
+  969 snaps / 15 games = 64.60; 0.270001 x 64.60 = 17.44.
+- Daniel Jones (ATL) added as the named Week 17 starter, QB32 at
+  9.78. Same machinery on his own 2026 data: 12 appearances (Weeks
+  1-11 Indianapolis, Week 16 Atlanta), 738 snaps, 96.60 points;
+  shrunk rate (96.60 + 200 x 0.249601) / 938 = 0.156205; Atlanta QB
+  volume 939 / 15 = 62.60; 0.156205 x 62.60 = 9.78.
+- Will Howard (PIT, QB28, 12.03) and Andy Dalton (ATL, QB16, 16.30)
+  reclassified as the named backups; values unchanged, board notes
+  say so.
+- Geno Smith (NYJ) restored as Questionable (knee) at QB27, 12.10 —
+  his own pipeline row under half-PPR with his Out override replaced
+  by "Questionable, knee (Starts if healthy — coach, Dec 28)".
+- Cade Klubnik (NYJ, QB5, 20.29) marked conditional ("Starts only
+  if Smith is out — coach, Dec 28"); value unchanged. The two Jets
+  rows are if-starting values for mutually exclusive starters.
+- Nobody fell out of the QB table (36 -> 39, cap 50). Full
+  derivations and the audit trail are in the archive's
+  correction-note.md.
