@@ -67,7 +67,7 @@ group_rank,player,team,opponent,position,position_group,projected_points,base_pr
 16,Patrick Queen,PIT,TEN,LB,LB,10.84,11.2392,1.0,1.0,4,11.06,11.28,11.06,1.0,0.999,1.001,15,4,healthy,,1.0,1.0,0.0,,1.0,,False,
 17,Devin White,DET,CHI,LB,LB,10.68,11.55,1.0,1.0,4,15.75,10.5,15.75,1.0,0.696,1.25,7,4,healthy,,1.0,1.0,0.0,,1.0,,False,
 18,Trenton Simpson,BAL,CIN,LB,LB,10.6,10.99,1.0,1.0,4,13.08,10.47,13.08,0.76,0.682,1.114,15,3,healthy,,1.0,0.7675,0.0,,1.0,,False,
-19,Frankie Luvu,WAS,JAX,LB,LB,10.52,10.8587,1.0,1.0,4,10.06,11.06,10.06,0.992,0.948,1.046,13,4,questionable,Ankle,1.0,0.9924999999999999,0.0,,1.0,,False,
+19,Frankie Luvu,WAS,JAX,LB,LB,10.52,10.8587,1.0,1.0,4,10.06,11.06,10.06,0.992,0.948,1.046,13,4,questionable,"Questionable, hand",1.0,0.9924999999999999,0.0,,1.0,,False,
 20,Dre Greenlaw,SF,PHI,LB,LB,10.51,10.8192,1.0,1.0,4,11.25,10.71,11.25,0.84,0.789,1.064,13,4,questionable,Neck,1.0,0.84,0.0,,1.0,,False,
 21,Jihaad Campbell,PHI,SF,LB,LB,10.47,10.5404,1.0,1.0,4,11.62,10.27,11.62,0.96,0.875,1.097,13,4,healthy,,1.0,0.96,0.0,,1.0,,False,
 22,Roquan Smith,BAL,CIN,ILB,LB,10.35,10.5167,1.0,1.0,4,8.58,11.0,8.58,1.0,0.963,1.038,15,3,healthy,,1.0,1.0,0.0,,1.0,,False,

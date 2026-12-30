@@ -91,7 +91,7 @@ group_rank,player,team,opponent,position,position_group,projected_points,base_pr
 2,Ja'Marr Chase,CIN,BAL,WR,WR,15.27,15.8085,1.0,1.0,3,15.2,15.88,17.2,0.87,0.849,1.021,15,4,healthy,,1.0,0.87,0.0,,1.0,,False,
 3,Tetairoa McMillan,CAR,SEA,WR,WR,15.24,15.8216,1.0,1.0,3,21.3,14.47,20.95,0.84,0.83,0.996,15,4,healthy,,1.0,0.8400000000000001,0.0,,1.0,,False,
 4,Chris Olave,NO,ATL,WR,WR,14.75,15.1243,1.0,1.0,3,19.13,13.85,14.7,0.872,0.843,1.056,15,4,healthy,,1.0,0.8724999999999999,0.0,,1.0,,False,
-5,CeeDee Lamb,DAL,NYG,WR,WR,14.5,14.9584,1.0,1.0,3,6.15,17.05,10.23,0.843,0.823,1.07,15,3,questionable,"Questionable, shoulder (Sleeper Dec 29, 2026 cross-check)",1.0,0.8525,0.0,,1.0,,False,
+5,CeeDee Lamb,DAL,NYG,WR,WR,14.5,14.9584,1.0,1.0,3,6.15,17.05,10.23,0.843,0.823,1.07,15,3,questionable,"Questionable, concussion",1.0,0.8525,0.0,,1.0,,False,
 6,George Pickens,DAL,NYG,WR,WR,14.33,14.9563,1.0,1.0,3,18.9,13.85,13.87,0.78,0.785,1.025,14,3,healthy,,1.0,0.7775000000000001,0.0,,1.0,,False,
 7,Christian Watson,GB,HOU,WR,WR,14.11,14.8023,1.0,1.0,3,12.15,15.12,13.69,0.845,0.779,1.112,15,4,healthy,,1.0,0.845,0.0,,1.0,,False,
 8,Matthew Golden,GB,HOU,WR,WR,14.03,14.6765,1.0,1.0,3,14.77,14.55,16.73,0.82,0.826,1.029,15,4,healthy,,1.0,0.82,0.0,,1.0,,False,
