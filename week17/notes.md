@@ -534,3 +534,82 @@ contents hash-match the tag-fixed board files above. Grade
 the public article against these two pinned files. The
 gradeable-board declaration in the opportunity-audit section
 above applies unchanged.
+
+## Travis Hunter restoration, Dec 30, 2026 (Aaron's direction)
+
+Travis Hunter (JAX, CB) was removed from the Week 17 board as
+Out (thumb) after missing Week 16. On Tuesday Dec 29, 2026 he
+was a limited participant (estimated) on Jacksonville's
+official injury report, trending toward playing Saturday vs
+Washington (Dec 30 NFL news search; jacksonville.com, NBC
+Sports). Aaron directed on Dec 30, 2026 that he be added back.
+
+He was priced through the unchanged pipeline, never
+hand-priced: a control run with Hunter still Out reproduced
+the tagfix board exactly on every board row of both IDP
+surfaces, and the patched run changed only his override.
+Hunter is IDP DB only, as in Weeks 15-16; he has never been
+carried on the offense board or pool.
+
+- Tackle-heavy: DB30 at 9.23 (base 9.67, season 9.00, form
+  12.33, recent snap share 0.99). Davison Igbinosun (BUF,
+  8.13) is displaced from DB50 to pool DB51; Nick Emmanwori
+  (SEA, 8.14) is the new DB50.
+- LOG: DB28 at 10.73 (base 11.40, season 10.50, form 15.00).
+  Malaki Starks (BAL, 9.33) is displaced from LOG DB50 to
+  LOG pool DB51; AJ Haulcy (9.43) is the new LOG DB50.
+- Status (both surfaces): "Questionable, thumb — limited
+  practice Tue Dec 29 (estimated), no game designation yet".
+
+Board counts: 338 players (unchanged, one in and one out at
+DB), 332 gradeable (unchanged). Questionable flags go
+33 → 34 across the public tables. The tackle-heavy full pool
+grows 685 → 686 rows (DB 267 → 268). Offense files are
+unchanged.
+
+Pipeline consequences inside DB, all from the unchanged
+model: on Hunter's return the role-reversion rule deflates
+the three Jacksonville pool DBs whose Week 16 fill-in form it
+prices back (reverted_by Travis Hunter; pool only) — Caleb
+Ransaw 3.49 → 1.32 (factor 0.379), Jourdan Lewis 5.26 → 3.66
+(0.697), Keith Taylor 3.25 → 1.06 (0.324) — and the DB pool
+shrinkage mean shifts +0.01 onto 60 other DB pool rows,
+including 7 on the tackle-heavy board and 14 on the LOG
+board. On the LOG board the +0.01 moves also reorder the cut
+line (Renardo Green 43 → 42, Davison Igbinosun 41 → 43,
+Julian Blackmon 42 → 44, Julian Love 47 → 49). One
+deliberate non-change: Brandon Stephens' pool row keeps its
+archive value (6.38); the control run already repriced him
+at 6.47 with Hunter still Out because his per-game stat
+inputs drifted in the source parquets after the archive pool
+was built — unrelated to Hunter, so this correction does not
+rewrite it (same drift in three DL/LB pool rows, also left
+as archived).
+
+The board of record is now the 338-player board archived as
+board-archive/week17-immutable-hunter-dec30, superseding
+board-archive/week17-immutable-tagfix-dec30 (left unchanged).
+The public IDP file was replaced with the Hunter board:
+`week17-public-idp-tackle-heavy.csv` SHA-256
+e975e80cfc1e9ba6f33da7870376f9fcf0d8815e451281805d5deb0b5c6ac04f.
+`week17-public-offense.csv` is unchanged at SHA-256
+5662e36b920b16e1a6aac1507cac1aa96bf0cf72e81f23143d5a692124f6bfa7.
+
+Charts: only the DB chart was republished in place. DB
+ZacNm is now at version /3/ with Hunter at DB30 (9.23, Snap %
+99, Tackle Rate % 8.6) and his Status reading "Q
+(Questionable, thumb — limited practice Tue Dec 29
+(estimated), no game designation yet)"; its public data.csv
+was verified cell for cell against the new board's DB table.
+Every other chart is unchanged (QB bP4KN /6/, RB UcpsX /6/,
+WR VGJ0S /5/, TE 5mnQ6 /4/, DL XiNpK /4/, LB giXnU /4/).
+
+The two pinned public files for the Week 17 article are now:
+- https://raw.githubusercontent.com/ajknoll23-code/receipts-before-kickoff/5715736feedcfb51088f2859d1cb28f5f578b65b/week17/week17-public-offense.csv
+- https://raw.githubusercontent.com/ajknoll23-code/receipts-before-kickoff/5715736feedcfb51088f2859d1cb28f5f578b65b/week17/week17-public-idp-tackle-heavy.csv
+
+Both pinned URLs were verified live (HTTP 200) and their
+contents hash-match the board files above. Grade the public
+article against these two pinned files. The gradeable-board
+declaration in the opportunity-audit section above applies
+unchanged.
