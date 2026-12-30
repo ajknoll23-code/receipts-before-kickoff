@@ -613,3 +613,56 @@ contents hash-match the board files above. Grade the public
 article against these two pinned files. The gradeable-board
 declaration in the opportunity-audit section above applies
 unchanged.
+
+## Final injury refresh, Dec 30, 2026 (Wednesday)
+
+The official final Week 17 injury report for Thursday's game
+(bengals.com, last updated Wednesday, Dec. 30, 2026; Wednesday
+was an estimated walkthrough report) settled the three named
+questions, and Wednesday first reports for the other teams
+triggered no other predeclared mechanism:
+
+- Chase Brown (CIN, RB26, 10.39): Full Participation Mon, Tue
+  and Wed, no game designation — ACTIVE. The predeclared
+  Brown-out scenario does not trigger; Samaje Perine (RB30)
+  stays at 8.71 (he was Limited Mon/Tue, Full Wed, no
+  designation). The board stands for the Cincinnati backfield;
+  a replacement prose paragraph for the published post was
+  prepared for Aaron and not applied.
+- Kyle Hamilton (BAL, DB): DNP Mon, Tue and Wed (groin), ruled
+  OUT on the final report (also baltimoreravens.com, Dec 30).
+  He is removed through the unchanged pipeline (control run
+  reproduced the prior board on every IDP board row; assembly
+  takes only the DB group, as in the Hunter correction).
+  Tackle-heavy: Hamilton (DB5, 11.55) out, Davison Igbinosun
+  (BUF, 8.13) backfills at DB50, and seven board DBs move -0.01
+  on the pool shrinkage mean. LOG: Hamilton (DB8, 12.91) out,
+  Malaki Starks (9.33) backfills at DB50, thirteen DBs -0.01.
+- Calais Campbell (BAL, DL): DNP Mon, Full Tue, DNP Wed
+  (rest/ribs), no game designation — cleared, and already
+  carried healthy on the board. No change.
+- No conditional-only quarterback (Dalton, Howard, Mariota,
+  Murray, Flacco, Klubnik) was designated his team's starter:
+  Geno Smith was Limited Wednesday and coach Aaron Glenn
+  reiterated Smith starts if healthy, otherwise Klubnik — no
+  designation made. No gradeable starter was ruled out at any
+  other position on Wednesday's first reports (Saturday/Sunday
+  final designations are still due Thu/Fri).
+
+The board of record is now the 338-player board archived as
+board-archive/week17-immutable-final-injury-dec30, superseding
+board-archive/week17-immutable-hunter-dec30 (left unchanged).
+338 ranked, 332 gradeable (unchanged); public-table
+Questionable flags 34 -> 33. The public IDP file was replaced
+with the final-injury board: `week17-public-idp-tackle-heavy.csv`
+SHA-256 b494589bad3c2f16a81e8cf9c94ba3f7cfefe104e9d1879d4e33200640cf6866.
+`week17-public-offense.csv` is unchanged at SHA-256
+5662e36b920b16e1a6aac1507cac1aa96bf0cf72e81f23143d5a692124f6bfa7.
+
+Charts: only the DB chart was republished in place. DB ZacNm
+is now at version /4/ with Igbinosun at DB50 (8.13) and no
+Hamilton row; its public data.csv was verified cell for cell
+against the new board's DB table, and the live Substack post
+was verified to serve the new version. Every other chart is
+unchanged (QB bP4KN /6/, RB UcpsX /6/, WR VGJ0S /5/,
+TE 5mnQ6 /4/, DL XiNpK /4/, LB giXnU /4/).
