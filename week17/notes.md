@@ -475,3 +475,62 @@ game, that designation and his forecast will be archived at
 that time and he joins the gradeable board. A designated
 starter who plays poorly, is hurt midgame, or loses his job
 midgame is an owned miss — no exclusions.
+
+## Injury tag fixes, Dec 30, 2026 (Aaron's approval)
+
+Two stale injury tags found by the Wednesday Dec 30, 2026 NFL
+news search (nfl-news-weekly/week17-news-report.md) and fixed
+the same day with Aaron's approval. Label corrections only,
+under the living-document rules: no projection number, rank or
+Top 50 membership changed anywhere, and no other player was
+touched. Counts are unchanged: 338 players (38 quarterbacks,
+32 teams), 33 Questionable, 0 Doubtful, 332 gradeable (the six
+conditional-only QB rows are untouched).
+
+- CeeDee Lamb (DAL, WR5, 14.50): was "Questionable, shoulder
+  (Sleeper Dec 29, 2026 cross-check)"; now "Questionable,
+  concussion". Basis: Lamb is in the concussion protocol after
+  leaving Week 16 vs Jacksonville. Schottenheimer said the
+  shoulder seems OK, Jerry Jones said he passed initial
+  postgame tests, and the Cowboys' site says he is on track to
+  play, but he cannot play until cleared and no Wednesday
+  participation had been reported (dallascowboys.com, Dec 29-30
+  reporting).
+- Frankie Luvu (WAS, LB20 LOG / LB19 tackle-heavy, 11.97 /
+  10.52): was "Ankle"; now "Questionable, hand". Basis:
+  Washington's official injury report lists a hand injury, not
+  ankle, and he was a full participant Tuesday (estimated). No
+  game designation has been issued yet for the Saturday WAS at
+  JAX game, so the Q stands.
+
+The board of record is now the 338-player board archived as
+board-archive/week17-immutable-tagfix-dec30, superseding
+board-archive/week17-immutable-opportunity-audit-dec29 (left
+unchanged). A diff of the two archives changes only the Lamb
+and Luvu status strings across the five board CSVs, the Lamb
+entry in injuries_override.json, and the two players' flag
+strings in p0-validation-week17.md. The public files were
+replaced with the tag-fixed board: `week17-public-offense.csv`
+SHA-256 5662e36b920b16e1a6aac1507cac1aa96bf0cf72e81f23143d5a692124f6bfa7
+and `week17-public-idp-tackle-heavy.csv` SHA-256
+f76453df2a0390e2578341731d8bb5a5141a2572b31df5b3ba146676c7e8e158.
+
+Charts: only the two affected charts were republished in
+place. WR VGJ0S is now at version /5/ with Lamb's Status
+reading "Q (Questionable, concussion)", and LB giXnU is now
+at version /4/ with Luvu's Status reading
+"Q (Questionable, hand)". Both public data.csv files were
+verified cell for cell against the previously published
+versions: exactly one cell differs in each, the player's
+Status. Every other chart is unchanged (QB bP4KN /6/,
+RB UcpsX /6/, TE 5mnQ6 /4/, DL XiNpK /4/, DB ZacNm /2/).
+
+The two pinned public files for the Week 17 article are now:
+- https://raw.githubusercontent.com/ajknoll23-code/receipts-before-kickoff/4bc576df4398c8988c95e21980639f1125a1c8aa/week17/week17-public-offense.csv
+- https://raw.githubusercontent.com/ajknoll23-code/receipts-before-kickoff/4bc576df4398c8988c95e21980639f1125a1c8aa/week17/week17-public-idp-tackle-heavy.csv
+
+Both pinned URLs were verified live (HTTP 200) and their
+contents hash-match the tag-fixed board files above. Grade
+the public article against these two pinned files. The
+gradeable-board declaration in the opportunity-audit section
+above applies unchanged.
