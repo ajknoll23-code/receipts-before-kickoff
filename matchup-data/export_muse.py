@@ -34,6 +34,8 @@ def export(src,out):
     generated=datetime.datetime.fromisoformat(d['generated'])
     first_at=datetime.datetime.fromisoformat(first_iso) if first_iso else None
     is_prekickoff=bool(first_at and generated<first_at)
+    assert d.get('coverage_schema')==1, 'Coverage metadata required; refresh database first'
+    ds=d['designation_source']
     metrics=[]
     for offense in sorted(games):
         gl=sorted(games[offense],key=lambda x:x['week'])
@@ -52,6 +54,23 @@ def export(src,out):
                     if denom:
                         other_obs+=g['pos'][group]['tackles'];other_expected+=g['plays']*sum(x['pos'][group]['tackles'] for x in others)/denom
                 metrics.append(dict(season=d['season'],target_week=target,through_week=cutoff,offense_team=offense,defense_week_opponent=opp.get(offense),position_group=group,window=window,games=n,offensive_plays=plays,offensive_plays_per_game=avg([g['plays'] for g in gg]),rush_attempts_per_game=avg([g['rush'] for g in gg]),pass_attempts_per_game=avg([g['pass_attempts'] for g in gg]),combined_tackles_per_game=t,tackles_per_100_plays=div(100*sum(g['pos'][group]['tackles'] for g in gg),plays),primary_solo_per_game=avg([g['pos'][group]['solo']+g['pos'][group]['primary_assisted'] for g in gg]),assists_per_game=pg('assists'),sacks_per_game=pg('sacks'),qb_hits_per_game=pg('hits'),tfl_per_game=pg('tfl'),interceptions_per_game=pg('interceptions'),passes_defended_per_game=pg('pd'),forced_fumbles_per_game=pg('ff'),run_play_tackle_credits_per_game=pg('run_tackles'),pass_play_tackle_credits_per_game=pg('pass_tackles'),all_sacks_allowed_per_game=avg([g['sacks'] for g in gg]),pfr_pressure_games=len(pres),pfr_pressures_per_100_pass_attempts_plus_sacks=div(100*sum(g['pressure'] for g in pres),passplays),schedule_adjusted_tackle_index=div(100*other_obs,other_expected)))
+                # Legacy columns remain exactly as before; covered metrics use only games
+                # with positive snaps from the published subgroup. Absent observations are null.
+                applicable=[g for g in gg if g['coverage'][group]['comparable']]
+                cc=[g['coverage'][group] for g in gg]
+                count=len(applicable)
+                coverage=metrics[-1]
+                coverage.update(total_team_games=n,comparable_classified_games=count,
+                    full_classification_games=sum(c['status']=='full' for c in cc),
+                    partial_classification_games=sum(c['status']=='partial' for c in cc),
+                    absent_classification_games=n-count,
+                    classification_coverage='absent' if not count else 'full' if all(c['status']=='full' for c in cc) else 'partial',
+                    unclassified_broad_tackle_credits=sum(c['unclassified_broad_tackles'] for c in cc),
+                    unknown_snap_player_games=sum(c['unknown_snap_players'] for c in cc),
+                    comparable_offensive_plays=sum(g['plays'] for g in applicable),
+                    covered_combined_tackles_per_game=avg([g['pos'][group]['tackles'] for g in applicable]),
+                    covered_tackles_per_100_plays=div(100*sum(g['pos'][group]['tackles'] for g in applicable),sum(g['plays'] for g in applicable)),
+                    covered_sacks_per_game=avg([g['pos'][group]['sacks'] for g in applicable]))
     for group in groups:
         for w in ['season','last3','last5']:
             a=[x for x in metrics if x['position_group']==group and x['window']==w]
@@ -59,6 +78,8 @@ def export(src,out):
             for x in a:
                 for k,field in [('combined_tackles_per_game','tackle_rank'),('tackles_per_100_plays','tackle_rate_rank'),('sacks_per_game','sack_rank')]:
                     x[field]=1+sum(r[k]>x[k]+1e-8 for r in a)
+                for k,field in [('covered_combined_tackles_per_game','covered_tackle_rank'),('covered_tackles_per_100_plays','covered_tackle_rate_rank'),('covered_sacks_per_game','covered_sack_rank')]:
+                    x[field]=None if x[k] is None else 1+sum(r[k] is not None and r[k]>x[k]+1e-8 for r in a)
     by=collections.defaultdict(list)
     for p in d['players']:
         if p['week']<=cutoff:by[p['id']].append(p)
@@ -75,6 +96,17 @@ def export(src,out):
             n=len(active);snaps=sum(q['snaps'] for q in active)
             pres=[q for q in active if q.get('pressures') is not None]
             players.append(dict(season=d['season'],target_week=target,through_week=cutoff,gsis_id=id,player_name=p['name'],latest_observed_team=team,scheduled_opponent=opp.get(team),last_recorded_week=p['week'],position=p['position'],position_group=p['group'],position_subgroup=p['sub'],window=window,team_games=len(team_games),defensive_active_games=n,recorded_games=len(records),snap_unknown_games=len(missing),mean_defensive_snaps=avg([q['snaps'] for q in active]),mean_defensive_snap_pct=avg([q['snap_pct'] for q in active]),combined_tackles_per_active_game=avg([q['tackles'] for q in active]),tackles_per_100_defensive_snaps=div(100*sum(q['tackles'] for q in active),snaps),primary_solo_per_active_game=avg([q['solo']+q['primary_assisted'] for q in active]),assists_per_active_game=avg([q['assists'] for q in active]),sacks_per_active_game=avg([q['sacks'] for q in active]),qb_hits_per_active_game=avg([q['hits'] for q in active]),tfl_per_active_game=avg([q['tfl'] for q in active]),interceptions_per_active_game=avg([q['interceptions'] for q in active]),passes_defended_per_active_game=avg([q['pd'] for q in active]),forced_fumbles_per_active_game=avg([q['ff'] for q in active]),pfr_pressure_games=len(pres),pfr_pressures_per_active_game=avg([q['pressures'] for q in pres])))
+            meta=d['designations'].get(id,{})
+            ng=meta.get('ngs_position_group');np=meta.get('ngs_position')
+            role={'EDGE':'DE','INTERIOR_LINE':'DT','CB':'CB','SLOT_CB':'CB','SAFETY':'S','HIGH_SAFETY':'S'}.get(np)
+            # Current labels are context only. They must never reclassify historical records.
+            compatible=('unknown' if not ng or ng not in ('LB','DL','DB') else
+                'group_conflict' if ng!=p['group'] else
+                'subgroup_conflict' if p['sub'] and role and p['sub']!=role else
+                'exact_code_compatible' if p['sub'] and p['sub']==role or ng=='LB' and np in ('MLB','OLB','LB') else 'broad_only')
+            players[-1].update(ngs_position_group=ng,ngs_position=np,ngs_last_season=meta.get('ngs_last_season'),
+                designation_source=ds['source'],designation_source_sha256=ds['sha256'],
+                designation_snapshot_timestamp=ds['file_observed_at_utc'],designation_compatibility=compatible)
     # Explicit cutoff guards; no proprietary content or current-game outcomes.
     assert all(x['through_week']==cutoff for x in metrics+players)
     assert len({(x['gsis_id'],x['window']) for x in players})==len(players)
@@ -85,7 +117,7 @@ def export(src,out):
     files={f:{'sha256':sha(out/f),'bytes':(out/f).stat().st_size,'rows':len(list(csv.DictReader((out/f).open())))} for f in ['opponents.csv','players.csv','schedule.csv']}
     version=hashlib.sha256(json.dumps([d['version'],sha(Path(__file__)),cutoff,target,files],sort_keys=True).encode()).hexdigest()
     prefix=f'matchup-data/snapshots/{d["season"]}/week-{target if target is not None else "final"}/{version}'
-    receipt=dict(schema_version=1,export_version=version,database_version=d['version'],data_generated_at_utc=d['generated'],season=d['season'],target_week=target,through_week=cutoff,first_kickoff_et=first_iso,pre_first_kickoff=is_prekickoff,source_files=[dict(key=s['key'],url=s['url'],sha256=s['sha256']) for s in d['sources']],license='Original derived summary statistics from nflverse (CC BY 4.0 where applicable) and publicly distributed PFR snap/advanced statistics via nflverse; attribute nflverse and PFR; source-specific terms apply. No paid analyst, private LOG, or raw provider exports.',method='See matchup-data/MUSE-HANDOFF.md. Descriptive context only; not a validated projection.',qa=d['qa'],snapshot_path=prefix,files={name:dict(meta,path=prefix+'/'+name) for name,meta in files.items()})
+    receipt=dict(schema_version=1,coverage_schema_version=1,designation_source=ds,export_version=version,database_version=d['version'],data_generated_at_utc=d['generated'],season=d['season'],target_week=target,through_week=cutoff,first_kickoff_et=first_iso,pre_first_kickoff=is_prekickoff,source_files=[dict(key=s['key'],url=s['url'],sha256=s['sha256']) for s in d['sources']],license='Original derived summary statistics from nflverse (CC BY 4.0 where applicable) and publicly distributed PFR snap/advanced statistics via nflverse; attribute nflverse and PFR; source-specific terms apply. No paid analyst, private LOG, or raw provider exports.',method='See matchup-data/MUSE-HANDOFF.md. Descriptive context only; not a validated projection.',qa=d['qa'],snapshot_path=prefix,files={name:dict(meta,path=prefix+'/'+name) for name,meta in files.items()})
     (out/'latest.json').write_text(json.dumps(receipt,indent=2,ensure_ascii=True)+'\n')
     assert all(sha(out/k)==v['sha256'] for k,v in receipt['files'].items())
     print(json.dumps(dict(export_version=version,prefix=prefix,target=target,cutoff=cutoff,pre=is_prekickoff,files=files),indent=2))
