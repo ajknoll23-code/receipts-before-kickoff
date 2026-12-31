@@ -1,15 +1,16 @@
 {
   "schema_version": 1,
   "coverage_schema_version": 1,
+  "pass_rush_context_schema_version": 1,
   "designation_source": {
     "source": "nflverse players.csv / NGS designation",
     "sha256": "effd1bca4ab6693cdd4368369e7734c194a1b0016ac110c85b1f4c1a2d74456b",
     "file_observed_at_utc": "2026-12-31T05:18:58.834651+00:00",
     "scope": "Current source metadata only, not game alignment or historical position; file timestamp is local observation, not NGS effective date."
   },
-  "export_version": "9547b270968872583acb89700ba0701d19464b20663f68e54a8e688747a9b674",
-  "database_version": "b00c449b562990cdfc3736a73f68d652c0742b9d9fe6ac731f3d3d3dd1e36963",
-  "data_generated_at_utc": "2026-12-31T06:16:10.522574+00:00",
+  "export_version": "1afd711395599723b85b3feedc9f63019880c357a7f76b0c823fd03f25166889",
+  "database_version": "9344f7b8e36062c6a43790d0048c5373a080bd2414cbe6c73511f8859d8ae19e",
+  "data_generated_at_utc": "2026-12-31T06:29:46.499205+00:00",
   "season": 2026,
   "target_week": 17,
   "through_week": 16,
@@ -93,25 +94,25 @@
       "16": 32
     }
   },
-  "snapshot_path": "matchup-data/snapshots/2026/week-17/9547b270968872583acb89700ba0701d19464b20663f68e54a8e688747a9b674",
+  "snapshot_path": "matchup-data/snapshots/2026/week-17/1afd711395599723b85b3feedc9f63019880c357a7f76b0c823fd03f25166889",
   "files": {
     "opponents.csv": {
-      "sha256": "9edddeabb5e1b946377f40b9d6c03b7d962bcb3055ccd18643b7e12cae01f7da",
-      "bytes": 141693,
+      "sha256": "08fa5c07e36615c38bbe83055bc0f90dfc6cf4f6fc0b0909cacce9ce536231df",
+      "bytes": 151787,
       "rows": 672,
-      "path": "matchup-data/snapshots/2026/week-17/9547b270968872583acb89700ba0701d19464b20663f68e54a8e688747a9b674/opponents.csv"
+      "path": "matchup-data/snapshots/2026/week-17/1afd711395599723b85b3feedc9f63019880c357a7f76b0c823fd03f25166889/opponents.csv"
     },
     "players.csv": {
-      "sha256": "07de96a4734f8afc6b5b533b42bbb4945a4b9331e6562ade1cd68fbbc864a3b1",
-      "bytes": 916615,
+      "sha256": "e77cf992ee7945c6d66583858cf04ca6c1feb68d573432442e823ac75175d70e",
+      "bytes": 944220,
       "rows": 3051,
-      "path": "matchup-data/snapshots/2026/week-17/9547b270968872583acb89700ba0701d19464b20663f68e54a8e688747a9b674/players.csv"
+      "path": "matchup-data/snapshots/2026/week-17/1afd711395599723b85b3feedc9f63019880c357a7f76b0c823fd03f25166889/players.csv"
     },
     "schedule.csv": {
       "sha256": "fca4875b65336b00b73377d9e8b97666b2da215629cc304b4b8ebcf835aadf43",
       "bytes": 824,
       "rows": 16,
-      "path": "matchup-data/snapshots/2026/week-17/9547b270968872583acb89700ba0701d19464b20663f68e54a8e688747a9b674/schedule.csv"
+      "path": "matchup-data/snapshots/2026/week-17/1afd711395599723b85b3feedc9f63019880c357a7f76b0c823fd03f25166889/schedule.csv"
     }
   }
 }
