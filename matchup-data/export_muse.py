@@ -35,6 +35,7 @@ def export(src,out):
     first_at=datetime.datetime.fromisoformat(first_iso) if first_iso else None
     is_prekickoff=bool(first_at and generated<first_at)
     assert d.get('coverage_schema')==1, 'Coverage metadata required; refresh database first'
+    assert d.get('pass_rush_context_schema')==1, 'Pass-rush context metadata required; refresh database first'
     ds=d['designation_source']
     metrics=[]
     for offense in sorted(games):
@@ -70,7 +71,9 @@ def export(src,out):
                     comparable_offensive_plays=sum(g['plays'] for g in applicable),
                     covered_combined_tackles_per_game=avg([g['pos'][group]['tackles'] for g in applicable]),
                     covered_tackles_per_100_plays=div(100*sum(g['pos'][group]['tackles'] for g in applicable),sum(g['plays'] for g in applicable)),
-                    covered_sacks_per_game=avg([g['pos'][group]['sacks'] for g in applicable]))
+                    covered_sacks_per_game=avg([g['pos'][group]['sacks'] for g in applicable]),
+                    comparable_pass_attempts_plus_sacks=sum(g['pass_attempts']+g['sacks'] for g in applicable),
+                    covered_sacks_per_100_pass_attempts_plus_sacks=div(100*sum(g['pos'][group]['sacks'] for g in applicable),sum(g['pass_attempts']+g['sacks'] for g in applicable)))
     for group in groups:
         for w in ['season','last3','last5']:
             a=[x for x in metrics if x['position_group']==group and x['window']==w]
@@ -78,7 +81,7 @@ def export(src,out):
             for x in a:
                 for k,field in [('combined_tackles_per_game','tackle_rank'),('tackles_per_100_plays','tackle_rate_rank'),('sacks_per_game','sack_rank')]:
                     x[field]=1+sum(r[k]>x[k]+1e-8 for r in a)
-                for k,field in [('covered_combined_tackles_per_game','covered_tackle_rank'),('covered_tackles_per_100_plays','covered_tackle_rate_rank'),('covered_sacks_per_game','covered_sack_rank')]:
+                for k,field in [('covered_combined_tackles_per_game','covered_tackle_rank'),('covered_tackles_per_100_plays','covered_tackle_rate_rank'),('covered_sacks_per_game','covered_sack_rank'),('covered_sacks_per_100_pass_attempts_plus_sacks','covered_sack_rate_rank')]:
                     x[field]=None if x[k] is None else 1+sum(r[k] is not None and r[k]>x[k]+1e-8 for r in a)
     by=collections.defaultdict(list)
     for p in d['players']:
@@ -107,6 +110,10 @@ def export(src,out):
             players[-1].update(ngs_position_group=ng,ngs_position=np,ngs_last_season=meta.get('ngs_last_season'),
                 designation_source=ds['source'],designation_source_sha256=ds['sha256'],
                 designation_snapshot_timestamp=ds['file_observed_at_utc'],designation_compatibility=compatible)
+            # PFR supplies blitz counts, not all pass-rush snaps. Never infer the latter.
+            blitz=[q['pfr_times_blitzed'] for q in active if q.get('pfr_times_blitzed') is not None]
+            players[-1].update(pfr_blitz_games=len(blitz),pfr_blitzes_total=sum(blitz) if blitz else None,
+                pfr_blitzes_per_observed_active_game=avg(blitz))
     # Explicit cutoff guards; no proprietary content or current-game outcomes.
     assert all(x['through_week']==cutoff for x in metrics+players)
     assert len({(x['gsis_id'],x['window']) for x in players})==len(players)
@@ -117,7 +124,7 @@ def export(src,out):
     files={f:{'sha256':sha(out/f),'bytes':(out/f).stat().st_size,'rows':len(list(csv.DictReader((out/f).open())))} for f in ['opponents.csv','players.csv','schedule.csv']}
     version=hashlib.sha256(json.dumps([d['version'],sha(Path(__file__)),cutoff,target,files],sort_keys=True).encode()).hexdigest()
     prefix=f'matchup-data/snapshots/{d["season"]}/week-{target if target is not None else "final"}/{version}'
-    receipt=dict(schema_version=1,coverage_schema_version=1,designation_source=ds,export_version=version,database_version=d['version'],data_generated_at_utc=d['generated'],season=d['season'],target_week=target,through_week=cutoff,first_kickoff_et=first_iso,pre_first_kickoff=is_prekickoff,source_files=[dict(key=s['key'],url=s['url'],sha256=s['sha256']) for s in d['sources']],license='Original derived summary statistics from nflverse (CC BY 4.0 where applicable) and publicly distributed PFR snap/advanced statistics via nflverse; attribute nflverse and PFR; source-specific terms apply. No paid analyst, private LOG, or raw provider exports.',method='See matchup-data/MUSE-HANDOFF.md. Descriptive context only; not a validated projection.',qa=d['qa'],snapshot_path=prefix,files={name:dict(meta,path=prefix+'/'+name) for name,meta in files.items()})
+    receipt=dict(schema_version=1,coverage_schema_version=1,pass_rush_context_schema_version=1,designation_source=ds,export_version=version,database_version=d['version'],data_generated_at_utc=d['generated'],season=d['season'],target_week=target,through_week=cutoff,first_kickoff_et=first_iso,pre_first_kickoff=is_prekickoff,source_files=[dict(key=s['key'],url=s['url'],sha256=s['sha256']) for s in d['sources']],license='Original derived summary statistics from nflverse (CC BY 4.0 where applicable) and publicly distributed PFR snap/advanced statistics via nflverse; attribute nflverse and PFR; source-specific terms apply. No paid analyst, private LOG, or raw provider exports.',method='See matchup-data/MUSE-HANDOFF.md. Descriptive context only; not a validated projection.',qa=d['qa'],snapshot_path=prefix,files={name:dict(meta,path=prefix+'/'+name) for name,meta in files.items()})
     (out/'latest.json').write_text(json.dumps(receipt,indent=2,ensure_ascii=True)+'\n')
     assert all(sha(out/k)==v['sha256'] for k,v in receipt['files'].items())
     print(json.dumps(dict(export_version=version,prefix=prefix,target=target,cutoff=cutoff,pre=is_prekickoff,files=files),indent=2))
