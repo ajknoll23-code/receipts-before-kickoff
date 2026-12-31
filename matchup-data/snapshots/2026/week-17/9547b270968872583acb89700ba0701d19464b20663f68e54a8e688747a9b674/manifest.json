@@ -1,0 +1,117 @@
+{
+  "schema_version": 1,
+  "coverage_schema_version": 1,
+  "designation_source": {
+    "source": "nflverse players.csv / NGS designation",
+    "sha256": "effd1bca4ab6693cdd4368369e7734c194a1b0016ac110c85b1f4c1a2d74456b",
+    "file_observed_at_utc": "2026-12-31T05:18:58.834651+00:00",
+    "scope": "Current source metadata only, not game alignment or historical position; file timestamp is local observation, not NGS effective date."
+  },
+  "export_version": "9547b270968872583acb89700ba0701d19464b20663f68e54a8e688747a9b674",
+  "database_version": "b00c449b562990cdfc3736a73f68d652c0742b9d9fe6ac731f3d3d3dd1e36963",
+  "data_generated_at_utc": "2026-12-31T06:16:10.522574+00:00",
+  "season": 2026,
+  "target_week": 17,
+  "through_week": 16,
+  "first_kickoff_et": "2026-12-31T20:15:00-05:00",
+  "pre_first_kickoff": true,
+  "source_files": [
+    {
+      "key": "player",
+      "url": "https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_week_2026.csv",
+      "sha256": "3932e116b1883b7aab190252ea0370eea24c9ad32fc1d23fcbab498ce9b9a828"
+    },
+    {
+      "key": "team",
+      "url": "https://github.com/nflverse/nflverse-data/releases/download/stats_team/stats_team_week_2026.csv",
+      "sha256": "efa929375316b261139cb26c2839d68625d364391445acf0613d91a53d71a605"
+    },
+    {
+      "key": "snap",
+      "url": "https://github.com/nflverse/nflverse-data/releases/download/snap_counts/snap_counts_2026.csv",
+      "sha256": "a7307da4053b32c50c7f9d1c331faa736dffef31eabe191f0bf9ec035cfe3b5f"
+    },
+    {
+      "key": "pbp",
+      "url": "https://github.com/nflverse/nflverse-data/releases/download/pbp/play_by_play_2026.csv.gz",
+      "sha256": "7e0c6d346700c3b23e5607a7eb65f5bcc37fb8b411434ba46e220e0953ae4a9a"
+    },
+    {
+      "key": "games",
+      "url": "https://raw.githubusercontent.com/nflverse/nfldata/master/data/games.csv",
+      "sha256": "393363f7ec96bf1aeaecb1be41c15857bf99d9147206e6d6fd8708d936c8dd38"
+    },
+    {
+      "key": "ids",
+      "url": "https://github.com/nflverse/nflverse-data/releases/download/players/players.csv",
+      "sha256": "effd1bca4ab6693cdd4368369e7734c194a1b0016ac110c85b1f4c1a2d74456b"
+    },
+    {
+      "key": "pressure",
+      "url": "https://github.com/nflverse/nflverse-data/releases/download/pfr_advstats/advstats_week_pass_2026.csv",
+      "sha256": "d1ca9eefd94bec0da9a3174f9dffb6c5c527186f6aea34e569c1d4d0c3445cc3"
+    },
+    {
+      "key": "defpressure",
+      "url": "https://github.com/nflverse/nflverse-data/releases/download/pfr_advstats/advstats_week_def_2026.csv",
+      "sha256": "d25e8d4ab45d4b4d205b217af6883cec508491c53c535ff0889bf3ff9b6ef630"
+    }
+  ],
+  "license": "Original derived summary statistics from nflverse (CC BY 4.0 where applicable) and publicly distributed PFR snap/advanced statistics via nflverse; attribute nflverse and PFR; source-specific terms apply. No paid analyst, private LOG, or raw provider exports.",
+  "method": "See matchup-data/MUSE-HANDOFF.md. Descriptive context only; not a validated projection.",
+  "qa": {
+    "pressure_team_games": 478,
+    "advanced_player_matches": 6727,
+    "pfr_tackle_compared": 6727,
+    "pfr_tackle_exact": 6718,
+    "zero_stat_snap_games": 944,
+    "team_games": 480,
+    "games": 240,
+    "player_games": 10260,
+    "snap_matches": 10255,
+    "snap_missing": 5,
+    "play_rows": 29359,
+    "unmapped_play_tacklers": 4,
+    "sack_exact": 471,
+    "sack_max_diff": 1.0,
+    "weekly_game_counts": {
+      "1": 32,
+      "2": 32,
+      "3": 32,
+      "4": 32,
+      "5": 30,
+      "6": 28,
+      "7": 28,
+      "8": 28,
+      "9": 30,
+      "10": 28,
+      "11": 26,
+      "12": 32,
+      "13": 28,
+      "14": 30,
+      "15": 32,
+      "16": 32
+    }
+  },
+  "snapshot_path": "matchup-data/snapshots/2026/week-17/9547b270968872583acb89700ba0701d19464b20663f68e54a8e688747a9b674",
+  "files": {
+    "opponents.csv": {
+      "sha256": "9edddeabb5e1b946377f40b9d6c03b7d962bcb3055ccd18643b7e12cae01f7da",
+      "bytes": 141693,
+      "rows": 672,
+      "path": "matchup-data/snapshots/2026/week-17/9547b270968872583acb89700ba0701d19464b20663f68e54a8e688747a9b674/opponents.csv"
+    },
+    "players.csv": {
+      "sha256": "07de96a4734f8afc6b5b533b42bbb4945a4b9331e6562ade1cd68fbbc864a3b1",
+      "bytes": 916615,
+      "rows": 3051,
+      "path": "matchup-data/snapshots/2026/week-17/9547b270968872583acb89700ba0701d19464b20663f68e54a8e688747a9b674/players.csv"
+    },
+    "schedule.csv": {
+      "sha256": "fca4875b65336b00b73377d9e8b97666b2da215629cc304b4b8ebcf835aadf43",
+      "bytes": 824,
+      "rows": 16,
+      "path": "matchup-data/snapshots/2026/week-17/9547b270968872583acb89700ba0701d19464b20663f68e54a8e688747a9b674/schedule.csv"
+    }
+  }
+}
