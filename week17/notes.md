@@ -702,3 +702,21 @@ now at version /5/ and its public data.csv was verified cell for
 cell against the revised board. Every other chart is unchanged
 (QB bP4KN /6/, RB UcpsX /6/, WR VGJ0S /5/, TE 5mnQ6 /4/,
 DL XiNpK /4/, DB ZacNm /4/).
+
+## LB role revision, identity correction (Dec 31, 2026)
+
+Rowdy's round-4 audit found four linebackers (Anthony Hill Jr.,
+Ernest Jones, Eric Wilson, Derrick Barnes) linked to wrong GSIS IDs
+in the revision scripts' name map (duplicate normalized names in the
+local player file), which silently excluded their 3,494 defensive
+snaps from the pooled prior. Corrected rerun: prior denominator
+51,006 snaps; all nine workload values drop by 0.01 to 0.02 (White
+14.80, Mascarenas-Arnold 14.63, Gray 11.89, McFadden 11.47, Daniels
+11.11, Boettcher 10.81, Woodaz 10.46, Jackson 9.45, Mondon 8.54).
+No rank or Top 50 membership changes; Mondon remains LB51, 0.05
+below the 8.59 cutoff. Rowdy independently reproduced the corrected
+values and signed off; Aaron approved the corrected board Dec 31.
+Board of record: week17-lb-role-revision-corrected-dec31. The LB
+chart giXnU is now at version /6/ with the corrected values, verified
+cell for cell. The four repaired players all fail the share gate;
+their values are unchanged.
