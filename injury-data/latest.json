@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "packet_id": "a32ab3d56554aca1d8c136fde974971cfc1cf0ca2076b3e91e839cc639229a90",
+  "season": 2026,
+  "week": 17,
+  "phase": "wednesday-seed",
+  "captured_at_utc": "2026-12-31T00:29:00Z",
+  "published_at_utc": "2026-12-31T06:41:43.478363+00:00",
+  "observation_scope": "priority status seed; PDF includes full Wednesday practice and reserve review; CSV only 50 priority observations, not complete practice/IR registry",
+  "files": {
+    "report.pdf": {
+      "bytes": 93854,
+      "sha256": "74ac6dad3f7dd6831d5fe3d894098ff4c52e1fdde43a8c358768880896d0cfbf",
+      "path": "injury-data/snapshots/2026/week-17/a32ab3d56554aca1d8c136fde974971cfc1cf0ca2076b3e91e839cc639229a90/report.pdf"
+    },
+    "injuries.csv": {
+      "bytes": 10811,
+      "sha256": "fb73b03a1dbf4795ffcc6f88bb9c21da82e597ead7c5cfdc3a96582afd64ccf1",
+      "rows": 50,
+      "path": "injury-data/snapshots/2026/week-17/a32ab3d56554aca1d8c136fde974971cfc1cf0ca2076b3e91e839cc639229a90/injuries.csv"
+    },
+    "games.csv": {
+      "bytes": 2795,
+      "sha256": "7f159236f20ce21e9b25d62993d39a6d22fde7f87bd70ad7b53c6770f6ffe888",
+      "rows": 16,
+      "path": "injury-data/snapshots/2026/week-17/a32ab3d56554aca1d8c136fde974971cfc1cf0ca2076b3e91e839cc639229a90/games.csv"
+    }
+  },
+  "status_counts": {
+    "OUT": 9,
+    "REPORTED_OUT": 12,
+    "REPORTED_DOUBTFUL": 4,
+    "IR": 25
+  },
+  "limitations": [
+    "Carried-forward Dec 30 5:29 PM Arizona report; no new evidence gathered at upload time.",
+    "All gameday inactives pending at original cutoff. Older statuses require current official re-verification.",
+    "GSIS IDs blank in historical seed, do not assume match.",
+    "Public PDF excludes private lineup advice."
+  ],
+  "source_urls": [
+    "https://media.nfl.com/content/dam/communications/documents/2026/Week%2017%20Schedule%20Announcement.pdf",
+    "https://www.cbssports.com/nfl/injuries/",
+    "https://www.nfl.com/injuries/",
+    "https://www.nfl.com/transactions/league/reserve-list/2026/10-3"
+  ]
+}
