@@ -666,3 +666,39 @@ against the new board's DB table, and the live Substack post
 was verified to serve the new version. Every other chart is
 unchanged (QB bP4KN /6/, RB UcpsX /6/, WR VGJ0S /5/,
 TE 5mnQ6 /4/, DL XiNpK /4/, LB giXnU /4/).
+
+## Dec 31, 2026 — LB role revision (Aaron directed)
+
+Aaron directed a whole new Week 17 board incorporating the LB
+role-change audit, before any Week 17 game had been played (the
+rankings post is a living document). One board, not two: this is
+now the board of record, archived locally as
+board-archive/week17-lb-role-revision-dec31, superseding
+week17-immutable-final-injury-dec30 (left unchanged).
+
+Method: every LB in the full pool was screened (129 of 129). A
+sustained-promotion gate (at least 2 of the team's last 3 games at
+75%+ defensive snap share and last-3 mean share at least 20 points
+above the earlier baseline), plus a documented injury-replacement
+cohort, repriced 9 qualifiers as expected defensive snaps x shrunk
+per-snap component rates (k = 150 snaps, last-4 appearance window),
+replacing the 80/20 blend for those players only. Changed:
+Devin White 10.68 -> 14.82, Easton Mascarenas-Arnold 6.03 -> 14.65,
+Cedric Gray 9.72 -> 11.91, Micah McFadden 9.09 -> 11.48,
+Kendal Daniels 9.99 -> 11.13, Bryce Boettcher 9.03 -> 10.83,
+Wade Woodaz 4.58 -> 10.48, D'Marco Jackson 4.38 -> 9.47,
+Smael Mondon Jr. 7.60 -> 8.55. New LB cutoff 8.59 (was 8.34);
+Mascarenas-Arnold, Woodaz and Jackson enter the Top 50;
+Okereke, Dorian Williams and Drake Thomas drop out. Mondon lands
+at pool LB51 (8.55) and was not hand-adjusted in. DL, DB and
+offense are unchanged. The calculation is the registered item-14
+challenger applied once, live, at Aaron's direction; it is
+unvalidated, model.json is unchanged, and the shadow continues.
+
+The public IDP file was replaced with the revised board:
+week17-public-idp-tackle-heavy.csv (SHA-256 in the commit).
+Charts: only the LB chart was republished in place. LB giXnU is
+now at version /5/ and its public data.csv was verified cell for
+cell against the revised board. Every other chart is unchanged
+(QB bP4KN /6/, RB UcpsX /6/, WR VGJ0S /5/, TE 5mnQ6 /4/,
+DL XiNpK /4/, DB ZacNm /4/).
