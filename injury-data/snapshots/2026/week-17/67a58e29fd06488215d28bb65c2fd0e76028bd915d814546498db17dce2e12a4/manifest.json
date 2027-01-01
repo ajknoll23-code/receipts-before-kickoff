@@ -1,0 +1,227 @@
+{
+  "schema_version": 1,
+  "injury_schema_revision": 2,
+  "packet_id": "67a58e29fd06488215d28bb65c2fd0e76028bd915d814546498db17dce2e12a4",
+  "previous_packet_id": "0f766a0126d8c57b6f6b5f7d1135160e6dcd8181991d3212d3d8aab968b5991e",
+  "season": 2026,
+  "week": 17,
+  "phase": "thursday-inactives-retry",
+  "captured_at_utc": "2027-01-01T00:03:14Z",
+  "published_at_utc": "2027-01-01T00:03:14.680535+00:00",
+  "observation_scope": "Incremental official Baltimore and Cincinnati gameday inactive lists only. Cincinnati official game release lists seven players for each club; 16-game coverage retained from previous packet.",
+  "files": {
+    "report.pdf": {
+      "bytes": 3229,
+      "sha256": "120233a3cdff6c74fb019aa4f7a03fafc827d16bb7a83d3f6c414179f544da87",
+      "path": "injury-data/snapshots/2026/week-17/67a58e29fd06488215d28bb65c2fd0e76028bd915d814546498db17dce2e12a4/report.pdf"
+    },
+    "injuries.csv": {
+      "bytes": 3492,
+      "sha256": "f474f38c652296362a50ff085422e88dff479aa067b83c7c7881c65a74dea226",
+      "rows": 14,
+      "path": "injury-data/snapshots/2026/week-17/67a58e29fd06488215d28bb65c2fd0e76028bd915d814546498db17dce2e12a4/injuries.csv"
+    },
+    "games.csv": {
+      "bytes": 2830,
+      "sha256": "d06148be51e681100e9e7154ed6cc5663a437c3d39b166fba3af95ad894e4118",
+      "rows": 16,
+      "path": "injury-data/snapshots/2026/week-17/67a58e29fd06488215d28bb65c2fd0e76028bd915d814546498db17dce2e12a4/games.csv"
+    }
+  },
+  "status_counts": {
+    "INACTIVE": 14
+  },
+  "gsis_coverage": {
+    "matched_rows": 14,
+    "total_rows": 14,
+    "unmatched_rows": 0,
+    "conflict_rows": 0,
+    "percent": 100.0
+  },
+  "gsis_source": {
+    "url": "https://github.com/nflverse/nflverse-data/releases/download/players/players.csv",
+    "sha256": "30e5342005b5413b75509bdec8a88cf61ff4dad7b8dda85d6611e4c7fec54d02",
+    "file_observed_at_utc": "2027-01-01T00:02:36.087887+00:00",
+    "matching_rule": "unique exact normalized source name + latest_team; unresolved or conflicting IDs blank"
+  },
+  "designations_status_counts": {
+    "final": 3,
+    "partial": 13
+  },
+  "game_designation_evidence": {
+    "2026_17_BAL_CIN": {
+      "BAL": {
+        "status": "final",
+        "source_url": "https://www.baltimoreravens.com/news/injury-report-ravens-bengals-kyle-hamilton-marlon-humphrey-2026"
+      },
+      "CIN": {
+        "status": "final",
+        "source_url": "https://www.bengals.com/news/week-17-2026-injury-report-ravens-bengals"
+      }
+    },
+    "2026_17_WAS_JAX": {
+      "WAS": {
+        "status": "final",
+        "source_url": "https://www.commanders.com/news/game-status-commanders-jaguars-2026"
+      },
+      "JAX": {
+        "status": "final",
+        "source_url": "https://www.jaguars.com/team/injury-report/week/17"
+      }
+    },
+    "2026_17_KC_LAC": {
+      "KC": {
+        "status": "final",
+        "source_url": "https://www.nfl.com/injuries/"
+      },
+      "LAC": {
+        "status": "final",
+        "source_url": "https://www.nfl.com/injuries/"
+      }
+    },
+    "2026_17_NO_ATL": {
+      "NO": {
+        "status": "partial",
+        "source_url": "https://www.nfl.com/injuries/"
+      },
+      "ATL": {
+        "status": "partial",
+        "source_url": "https://www.nfl.com/injuries/"
+      }
+    },
+    "2026_17_SEA_CAR": {
+      "SEA": {
+        "status": "partial",
+        "source_url": "https://www.nfl.com/injuries/"
+      },
+      "CAR": {
+        "status": "partial",
+        "source_url": "https://www.nfl.com/injuries/"
+      }
+    },
+    "2026_17_IND_CLE": {
+      "IND": {
+        "status": "partial",
+        "source_url": "https://www.nfl.com/injuries/"
+      },
+      "CLE": {
+        "status": "partial",
+        "source_url": "https://www.nfl.com/injuries/"
+      }
+    },
+    "2026_17_NYG_DAL": {
+      "NYG": {
+        "status": "partial",
+        "source_url": "https://www.nfl.com/injuries/"
+      },
+      "DAL": {
+        "status": "partial",
+        "source_url": "https://www.nfl.com/injuries/"
+      }
+    },
+    "2026_17_BUF_MIA": {
+      "BUF": {
+        "status": "partial",
+        "source_url": "https://www.nfl.com/injuries/"
+      },
+      "MIA": {
+        "status": "partial",
+        "source_url": "https://www.nfl.com/injuries/"
+      }
+    },
+    "2026_17_MIN_NYJ": {
+      "MIN": {
+        "status": "partial",
+        "source_url": "https://www.nfl.com/injuries/"
+      },
+      "NYJ": {
+        "status": "partial",
+        "source_url": "https://www.nfl.com/injuries/"
+      }
+    },
+    "2026_17_LA_TB": {
+      "LA": {
+        "status": "partial",
+        "source_url": "https://www.nfl.com/injuries/"
+      },
+      "TB": {
+        "status": "partial",
+        "source_url": "https://www.nfl.com/injuries/"
+      }
+    },
+    "2026_17_PIT_TEN": {
+      "PIT": {
+        "status": "partial",
+        "source_url": "https://www.nfl.com/injuries/"
+      },
+      "TEN": {
+        "status": "partial",
+        "source_url": "https://www.nfl.com/injuries/"
+      }
+    },
+    "2026_17_LV_ARI": {
+      "LV": {
+        "status": "partial",
+        "source_url": "https://www.nfl.com/injuries/"
+      },
+      "ARI": {
+        "status": "partial",
+        "source_url": "https://www.nfl.com/injuries/"
+      }
+    },
+    "2026_17_DET_CHI": {
+      "DET": {
+        "status": "partial",
+        "source_url": "https://www.nfl.com/injuries/"
+      },
+      "CHI": {
+        "status": "partial",
+        "source_url": "https://www.nfl.com/injuries/"
+      }
+    },
+    "2026_17_PHI_SF": {
+      "PHI": {
+        "status": "partial",
+        "source_url": "https://www.nfl.com/injuries/"
+      },
+      "SF": {
+        "status": "partial",
+        "source_url": "https://www.nfl.com/injuries/"
+      }
+    },
+    "2026_17_DEN_NE": {
+      "DEN": {
+        "status": "partial",
+        "source_url": "https://www.nfl.com/injuries/"
+      },
+      "NE": {
+        "status": "partial",
+        "source_url": "https://www.nfl.com/injuries/"
+      }
+    },
+    "2026_17_HOU_GB": {
+      "HOU": {
+        "status": "partial",
+        "source_url": "https://www.nfl.com/injuries/"
+      },
+      "GB": {
+        "status": "partial",
+        "source_url": "https://www.nfl.com/injuries/"
+      }
+    }
+  },
+  "limitations": [
+    "Only explicitly named inactives recorded; no named active observations. Absence is not affirmative activity confirmation.",
+    "Other games remain pending for gameday inactives. Previous observations retained via chain.",
+    "Club listed Keyon Martin inactive despite earlier no designation. No postkickoff results used."
+  ],
+  "source_urls": [
+    "https://media.nfl.com/content/dam/communications/documents/2026/Week%2017%20Schedule%20Announcement.pdf",
+    "https://www.baltimoreravens.com/news/injury-report-ravens-bengals-kyle-hamilton-marlon-humphrey-2026",
+    "https://www.bengals.com/news/bengals-ravens-inactives-week-17-2026",
+    "https://www.bengals.com/news/week-17-2026-injury-report-ravens-bengals",
+    "https://www.commanders.com/news/game-status-commanders-jaguars-2026",
+    "https://www.jaguars.com/team/injury-report/week/17",
+    "https://www.nfl.com/injuries/"
+  ]
+}
