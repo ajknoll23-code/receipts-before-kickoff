@@ -1,0 +1,345 @@
+{
+  "schema_version": 1,
+  "injury_schema_revision": 2,
+  "packet_id": "c678bc1e700874669d7b3ea4ffd5088b52d650135a17b22a9d7897d21d6669ec",
+  "previous_packet_id": "67a58e29fd06488215d28bb65c2fd0e76028bd915d814546498db17dce2e12a4",
+  "season": 2026,
+  "week": 17,
+  "phase": "friday-noon",
+  "captured_at_utc": "2027-01-01T19:05:16Z",
+  "published_at_utc": "2027-01-01T19:05:18.837916+00:00",
+  "observation_scope": "All 16 Week 17 matchups and 32 clubs; current official practice, final designations where posted, current club reserve categories, sourced reported/role notes and archived Thursday inactives.",
+  "files": {
+    "report.pdf": {
+      "bytes": 83294,
+      "sha256": "ddf4764a282040ce93326418ec8e93a7b7d175d3ed678d7463bd4c96a6d855eb",
+      "path": "injury-data/snapshots/2026/week-17/c678bc1e700874669d7b3ea4ffd5088b52d650135a17b22a9d7897d21d6669ec/report.pdf"
+    },
+    "injuries.csv": {
+      "bytes": 220797,
+      "sha256": "f7326bcd6499abdef4ea6f97efe4495b41cfb718caa1f9f6dba66a83b5a84d74",
+      "rows": 869,
+      "path": "injury-data/snapshots/2026/week-17/c678bc1e700874669d7b3ea4ffd5088b52d650135a17b22a9d7897d21d6669ec/injuries.csv"
+    },
+    "games.csv": {
+      "bytes": 2819,
+      "sha256": "7539c685a0f147fcda73b14daab5d159175b9bd3bd54e2c3958fb7677c9d147b",
+      "rows": 16,
+      "path": "injury-data/snapshots/2026/week-17/c678bc1e700874669d7b3ea4ffd5088b52d650135a17b22a9d7897d21d6669ec/games.csv"
+    }
+  },
+  "status_counts": {
+    "LP": 107,
+    "OUT": 25,
+    "FP": 135,
+    "NO_DESIGNATION": 57,
+    "DNP": 114,
+    "INACTIVE": 14,
+    "QUESTIONABLE": 20,
+    "IR": 347,
+    "OTHER": 21,
+    "NFI": 6,
+    "PUP": 13,
+    "REPORTED_OUT": 3,
+    "PROJECTED_REPLACEMENT": 1,
+    "REPORTED_ACTIVE": 1,
+    "CONFIRMED_STARTER": 2,
+    "CONDITIONAL": 3
+  },
+  "gsis_coverage": {
+    "matched_rows": 857,
+    "total_rows": 869,
+    "unmatched_rows": 12,
+    "conflict_rows": 0,
+    "percent": 98.62
+  },
+  "gsis_source": {
+    "url": "https://github.com/nflverse/nflverse-data/releases/download/players/players.csv",
+    "sha256": "0d7201b7d7b3c376106b16cf91674fb718aa2036e687d006d3f565aa14815ea1",
+    "file_observed_at_utc": "2027-01-01T18:58:46.474586+00:00",
+    "matching_rule": "unique exact normalized source name + latest_team; unresolved or conflicting IDs blank"
+  },
+  "designations_status_counts": {
+    "final": 3,
+    "partial": 2,
+    "pending": 11
+  },
+  "game_designation_evidence": {
+    "2026_17_BAL_CIN": {
+      "BAL": {
+        "status": "final",
+        "source_url": "https://www.bengals.com/news/bengals-ravens-inactives-week-17-2026",
+        "notes": "Thursday official final and complete archived inactives; game played."
+      },
+      "CIN": {
+        "status": "final",
+        "source_url": "https://www.bengals.com/news/bengals-ravens-inactives-week-17-2026",
+        "notes": "Thursday official final and complete archived inactives; game played."
+      }
+    },
+    "2026_17_WAS_JAX": {
+      "WAS": {
+        "status": "final",
+        "source_url": "https://www.commanders.com/news/game-status-commanders-jaguars-2026",
+        "notes": "Official final practice and designation table."
+      },
+      "JAX": {
+        "status": "final",
+        "source_url": "https://www.jaguars.com/team/injury-report/week/17",
+        "notes": "Official final practice and designation table."
+      }
+    },
+    "2026_17_KC_LAC": {
+      "KC": {
+        "status": "final",
+        "source_url": "https://www.chiefs.com/team/injury-report/week/17",
+        "notes": "Official final practice and designation table."
+      },
+      "LAC": {
+        "status": "final",
+        "source_url": "https://www.chargers.com/team/injury-report/week/17",
+        "notes": "Official final practice and designation table."
+      }
+    },
+    "2026_17_NO_ATL": {
+      "NO": {
+        "status": "pending",
+        "source_url": "https://www.neworleanssaints.com/news/injury-report-atlanta-falcons-vs-new-orleans-saints-2026-nfl-week-17-thursday",
+        "notes": "Latest official practice evidence; final game designations not yet verified."
+      },
+      "ATL": {
+        "status": "final",
+        "source_url": "https://www.atlantafalcons.com/team/injury-report/week/17",
+        "notes": "Official final practice and designation table."
+      }
+    },
+    "2026_17_SEA_CAR": {
+      "SEA": {
+        "status": "pending",
+        "source_url": "https://www.seahawks.com/team/injury-report/week/17",
+        "notes": "Latest official practice evidence; final game designations not yet verified."
+      },
+      "CAR": {
+        "status": "pending",
+        "source_url": "https://www.panthers.com/team/injury-report/week/17",
+        "notes": "Latest official practice evidence; final game designations not yet verified."
+      }
+    },
+    "2026_17_IND_CLE": {
+      "IND": {
+        "status": "pending",
+        "source_url": "https://www.colts.com/team/injury-report/week/17",
+        "notes": "Latest official practice evidence; final game designations not yet verified."
+      },
+      "CLE": {
+        "status": "pending",
+        "source_url": "https://www.clevelandbrowns.com/team/injury-report/week/17",
+        "notes": "Latest official practice evidence; final game designations not yet verified."
+      }
+    },
+    "2026_17_NYG_DAL": {
+      "NYG": {
+        "status": "pending",
+        "source_url": "https://www.giants.com/news/injury-report-statuses-for-giants-vs-cowboys-week-17",
+        "notes": "Latest official practice evidence; final game designations not yet verified."
+      },
+      "DAL": {
+        "status": "pending",
+        "source_url": "https://www.dallascowboys.com/team/injury-report/week/17",
+        "notes": "Latest official practice evidence; final game designations not yet verified."
+      }
+    },
+    "2026_17_BUF_MIA": {
+      "BUF": {
+        "status": "pending",
+        "source_url": "https://www.buffalobills.com/team/injury-report/week/17",
+        "notes": "Latest official practice evidence; final game designations not yet verified."
+      },
+      "MIA": {
+        "status": "pending",
+        "source_url": "https://www.miamidolphins.com/team/injury-report/week/17",
+        "notes": "Latest official practice evidence; final game designations not yet verified."
+      }
+    },
+    "2026_17_MIN_NYJ": {
+      "MIN": {
+        "status": "final",
+        "source_url": "https://www.vikings.com/team/injury-report/week/17",
+        "notes": "Official final practice and designation table."
+      },
+      "NYJ": {
+        "status": "pending",
+        "source_url": "https://www.newyorkjets.com/team/injury-report/week/17",
+        "notes": "Latest official practice evidence; final game designations not yet verified."
+      }
+    },
+    "2026_17_LA_TB": {
+      "LA": {
+        "status": "pending",
+        "source_url": "https://www.therams.com/team/injury-report/week/17",
+        "notes": "Latest official practice evidence; final game designations not yet verified."
+      },
+      "TB": {
+        "status": "pending",
+        "source_url": "https://www.buccaneers.com/team/injury-report/week/17",
+        "notes": "Latest official practice evidence; final game designations not yet verified."
+      }
+    },
+    "2026_17_PIT_TEN": {
+      "PIT": {
+        "status": "pending",
+        "source_url": "https://www.steelers.com/team/injury-report/week/17",
+        "notes": "Latest official practice evidence; final game designations not yet verified."
+      },
+      "TEN": {
+        "status": "pending",
+        "source_url": "https://www.tennesseetitans.com/team/injury-report/week/17",
+        "notes": "Latest official practice evidence; final game designations not yet verified."
+      }
+    },
+    "2026_17_LV_ARI": {
+      "LV": {
+        "status": "pending",
+        "source_url": "https://www.raiders.com/team/injury-report/week/17",
+        "notes": "Latest official practice evidence; final game designations not yet verified."
+      },
+      "ARI": {
+        "status": "pending",
+        "source_url": "https://www.azcardinals.com/team/injury-report/week/17",
+        "notes": "Latest official practice evidence; final game designations not yet verified."
+      }
+    },
+    "2026_17_DET_CHI": {
+      "DET": {
+        "status": "pending",
+        "source_url": "https://www.detroitlions.com/team/injury-report/week/17",
+        "notes": "Latest official practice evidence; final game designations not yet verified."
+      },
+      "CHI": {
+        "status": "pending",
+        "source_url": "https://www.chicagobears.com/team/injury-report/week/17",
+        "notes": "Latest official practice evidence; final game designations not yet verified."
+      }
+    },
+    "2026_17_PHI_SF": {
+      "PHI": {
+        "status": "pending",
+        "source_url": "https://www.philadelphiaeagles.com/team/injury-report/week/17",
+        "notes": "Latest official practice evidence; final game designations not yet verified."
+      },
+      "SF": {
+        "status": "pending",
+        "source_url": "https://www.49ers.com/team/injury-report/week/17",
+        "notes": "Latest official practice evidence; final game designations not yet verified."
+      }
+    },
+    "2026_17_DEN_NE": {
+      "DEN": {
+        "status": "pending",
+        "source_url": "https://www.denverbroncos.com/team/injury-report/week/17",
+        "notes": "Latest official practice evidence; final game designations not yet verified."
+      },
+      "NE": {
+        "status": "pending",
+        "source_url": "https://www.patriots.com/team/injury-report/week/17",
+        "notes": "Latest official practice evidence; final game designations not yet verified."
+      }
+    },
+    "2026_17_HOU_GB": {
+      "HOU": {
+        "status": "pending",
+        "source_url": "https://www.houstontexans.com/news/week-17-injury-report-texans-at-packers",
+        "notes": "Latest official practice evidence; final game designations not yet verified."
+      },
+      "GB": {
+        "status": "pending",
+        "source_url": "https://www.packers.com/team/injury-report/week/17",
+        "notes": "Latest official practice evidence; final game designations not yet verified."
+      }
+    }
+  },
+  "limitations": [
+    "Friday final club designations pending except four Saturday clubs and Minnesota/Atlanta; no future inactive lists yet.",
+    "Historical Thursday observations are archived, not fresh evidence.",
+    "Reserve list observation does not establish transaction date, injury specifics, medical clearance or activation.",
+    "Practice status does not establish gameday availability; reported roles and statuses remain separate from official designations.",
+    "Public NFL/club sources and nflverse GSIS matching only; no private data."
+  ],
+  "source_urls": [
+    "https://media.nfl.com/content/dam/communications/documents/2026/Week%2017%20Schedule%20Announcement.pdf",
+    "https://www.49ers.com/team/injury-report/week/17",
+    "https://www.49ers.com/team/players-roster/",
+    "https://www.atlantafalcons.com/news/falcons-injury-report-bijan-robinson-drake-london-cleared-to-play-vs-saints",
+    "https://www.atlantafalcons.com/team/injury-report/week/17",
+    "https://www.atlantafalcons.com/team/players-roster/",
+    "https://www.azcardinals.com/team/injury-report/week/17",
+    "https://www.azcardinals.com/team/players-roster/",
+    "https://www.baltimoreravens.com/team/players-roster/",
+    "https://www.bengals.com/news/bengals-ravens-inactives-week-17-2026",
+    "https://www.bengals.com/team/players-roster/",
+    "https://www.buccaneers.com/team/injury-report/week/17",
+    "https://www.buccaneers.com/team/players-roster/",
+    "https://www.buffalobills.com/team/injury-report/week/17",
+    "https://www.buffalobills.com/team/players-roster/",
+    "https://www.cbssports.com/fantasy/football/news/packers-josh-jacobs-not-practicing-friday/",
+    "https://www.chargers.com/team/injury-report/week/17",
+    "https://www.chargers.com/team/players-roster/",
+    "https://www.chicagobears.com/team/injury-report/week/17",
+    "https://www.chicagobears.com/team/players-roster/",
+    "https://www.chiefs.com/team/injury-report/week/17",
+    "https://www.chiefs.com/team/players-roster/",
+    "https://www.clevelandbrowns.com/team/injury-report/week/17",
+    "https://www.clevelandbrowns.com/team/players-roster/",
+    "https://www.colts.com/news/colts-release-unofficial-depth-chart-for-week-17-game-vs-cleveland-browns",
+    "https://www.colts.com/team/injury-report/week/17",
+    "https://www.colts.com/team/players-roster/",
+    "https://www.commanders.com/news/game-status-commanders-jaguars-2026",
+    "https://www.commanders.com/team/players-roster/",
+    "https://www.dallascowboys.com/team/injury-report/week/17",
+    "https://www.dallascowboys.com/team/players-roster/",
+    "https://www.denverbroncos.com/team/injury-report/week/17",
+    "https://www.denverbroncos.com/team/players-roster/",
+    "https://www.detroitlions.com/team/injury-report/week/17",
+    "https://www.detroitlions.com/team/players-roster/",
+    "https://www.giants.com/news/injury-report-statuses-for-giants-vs-cowboys-week-17",
+    "https://www.giants.com/news/week-17-dallas-cowboys-john-harbaugh-jameis-winston-nfc-east-playoffs-greg-newsome-deonte-banks",
+    "https://www.giants.com/team/players-roster/",
+    "https://www.houstontexans.com/news/week-17-injury-report-texans-at-packers",
+    "https://www.houstontexans.com/team/players-roster/",
+    "https://www.jaguars.com/team/injury-report/week/17",
+    "https://www.jaguars.com/team/players-roster/",
+    "https://www.miamidolphins.com/team/injury-report/week/17",
+    "https://www.miamidolphins.com/team/players-roster/",
+    "https://www.neworleanssaints.com/news/injury-report-atlanta-falcons-vs-new-orleans-saints-2026-nfl-week-17-thursday",
+    "https://www.neworleanssaints.com/team/players-roster/",
+    "https://www.newyorkjets.com/news/jets-geno-smith-declares-if-doctors-clear-me-i-will-play-in-week-17-vs-vikings-12-30-2026",
+    "https://www.newyorkjets.com/news/jets-notebook-geno-smith-injury-update-cade-klubnik-12-28-2026",
+    "https://www.newyorkjets.com/team/injury-report/week/17",
+    "https://www.newyorkjets.com/team/players-roster/",
+    "https://www.nfl.com/injuries/",
+    "https://www.nfl.com/news/niners-rb-christian-mccaffrey-kidney-expected-to-miss-week-17-vs-eagles",
+    "https://www.packers.com/team/injury-report/week/17",
+    "https://www.packers.com/team/players-roster/",
+    "https://www.panthers.com/team/injury-report/week/17",
+    "https://www.panthers.com/team/players-roster/",
+    "https://www.patriots.com/team/injury-report/week/17",
+    "https://www.patriots.com/team/players-roster/",
+    "https://www.philadelphiaeagles.com/team/injury-report/week/17",
+    "https://www.philadelphiaeagles.com/team/players-roster/",
+    "https://www.prideofdetroit.com/detroit-lions-injuries/187655/dan-campbell-delivers-good-news-on-lions-rb-jahmyr-gibbs-ot-injuries",
+    "https://www.raiders.com/team/injury-report/week/17",
+    "https://www.raiders.com/team/players-roster/",
+    "https://www.reuters.com/sports/cowboys-do-not-expect-have-wr-ceedee-lamb-vs-giants--flm-2027-01-01/",
+    "https://www.seahawks.com/team/injury-report/week/17",
+    "https://www.seahawks.com/team/players-roster/",
+    "https://www.steelers.com/news/need-for-action-accountability-heightened-on-offense",
+    "https://www.steelers.com/team/injury-report/week/17",
+    "https://www.steelers.com/team/players-roster/",
+    "https://www.tennesseetitans.com/team/injury-report/week/17",
+    "https://www.tennesseetitans.com/team/players-roster/",
+    "https://www.therams.com/team/injury-report/week/17",
+    "https://www.therams.com/team/players-roster/",
+    "https://www.vikings.com/team/injury-report/week/17",
+    "https://www.vikings.com/team/players-roster/"
+  ]
+}
