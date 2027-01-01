@@ -68,7 +68,7 @@ LB,16,Jordyn Brooks,MIA,12.47,
 LB,17,Devin White,DET,12.13,
 LB,18,Mack Wilson,ARI,12.03,
 LB,19,Trenton Simpson,BAL,12.02,
-LB,20,Frankie Luvu,WAS,11.97,Q
+LB,20,Frankie Luvu,WAS,11.97,
 LB,21,Dre Greenlaw,SF,11.65,Q
 LB,22,Roquan Smith,BAL,11.59,
 LB,23,Jihaad Campbell,PHI,11.51,
@@ -93,7 +93,7 @@ LB,41,Terrel Bernard,BUF,9.99,
 LB,42,Ty'Ron Hopper,GB,9.91,
 LB,43,Alex Anzalone,TB,9.78,Q
 LB,44,Pete Werner,NO,9.78,
-LB,45,Ventrell Miller,JAX,9.66,
+LB,45,Ventrell Miller,JAX,9.66,Q
 LB,46,Demario Davis,NYJ,9.64,
 LB,47,Robert Spillane,NE,9.63,
 LB,48,Bobby Okereke,CAR,9.4,
@@ -270,7 +270,7 @@ WR,32,Tre Tucker,LV,8.53,
 WR,33,DK Metcalf,PIT,8.52,
 WR,34,Jahan Dotson,ATL,8.51,
 WR,35,KC Concepcion,CLE,8.34,
-WR,36,Stefon Diggs,WAS,8.17,
+WR,36,Stefon Diggs,WAS,8.17,Q
 WR,37,Quentin Johnston,LAC,8.09,
 WR,38,Rashee Rice,KC,8.0,
 WR,39,Omar Cooper Jr.,NYJ,7.88,
@@ -313,7 +313,7 @@ TE,25,Darnell Washington,PIT,4.59,
 TE,26,Colby Parkinson,LA,4.44,Q
 TE,27,Gunnar Helm,TEN,4.3,
 TE,28,Tyler Warren,IND,4.12,
-TE,29,David Njoku,LAC,3.97,Q
+TE,29,David Njoku,LAC,3.97,
 TE,30,Brevyn Spann-Ford,DAL,3.86,
 TE,31,Evan Engram,DEN,3.67,
 TE,32,Noah Fant,NO,3.57,

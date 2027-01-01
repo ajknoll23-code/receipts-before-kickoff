@@ -720,3 +720,27 @@ Board of record: week17-lb-role-revision-corrected-dec31. The LB
 chart giXnU is now at version /6/ with the corrected values, verified
 cell for cell. The four repaired players all fail the share gate;
 their values are unchanged.
+
+## Friday injury ingest, Jan 1, 2027 (before kickoff)
+
+Rowdy packet c678bc1e (friday-noon) was verified against its manifest
+(SHA-256 and row counts matched: injuries.csv 869 rows, games.csv 16
+rows). Designation-driven changes were applied only for clubs marked
+final in the packet: Washington, Jacksonville, Kansas City, the
+Chargers, Atlanta, and Minnesota. All other games were still pending
+and changed nothing; the Thursday Baltimore at Cincinnati game was
+already played and stayed locked as archived.
+
+Status text only; no projection, rank, or Top 50 membership changed:
+Bijan Robinson (RB10, 15.18) and Drake London (WR20, 11.23) cleared
+from Questionable; Frankie Luvu (LB, 10.52 tackle-heavy) and David
+Njoku (TE30, 3.97) cleared from Questionable; Stefon Diggs (WR37,
+8.17) is now Questionable, illness; Ventrell Miller (LB, 8.91
+tackle-heavy) is now Questionable, knee; Jessie Bates (DB, 9.84
+tackle-heavy) stays Questionable with the injury label corrected to
+concussion; Travis Hunter (DB, 9.23 tackle-heavy) stays Questionable,
+thumb, now on the official final designation. Board: 338 ranked, 332
+gradeable, 31 Questionable. Board of record:
+week17-immutable-friday-injury-jan01. Charts republished in place:
+RB UcpsX /7/, WR VGJ0S /6/, TE 5mnQ6 /5/, LB giXnU /7/, DB ZacNm /5/,
+each verified cell for cell against its public dataset.csv.
