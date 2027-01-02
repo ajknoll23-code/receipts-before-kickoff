@@ -744,3 +744,35 @@ gradeable, 31 Questionable. Board of record:
 week17-immutable-friday-injury-jan01. Charts republished in place:
 RB UcpsX /7/, WR VGJ0S /6/, TE 5mnQ6 /5/, LB giXnU /7/, DB ZacNm /5/,
 each verified cell for cell against its public dataset.csv.
+
+## Friday-afternoon injury ingest, Jan 1, 2027 (before kickoff)
+
+Rowdy packet f35856c7 (friday-afternoon) was verified against its
+manifest (SHA-256 and row counts matched: injuries.csv 1,056 rows,
+games.csv 16 rows; previous packet c678bc1e, chain verified).
+Designation-driven changes were applied for clubs marked final in the
+packet; the Thursday Baltimore at Cincinnati game was already played
+and stayed locked as archived. Aaron approved applying the packet.
+
+Officially OUT and removed, with Top 50 backfills by pool order (no
+projection values changed): DJ Moore (WR14, 12.40, knee) and DeVonta
+Smith (WR17, 12.06, calf) come off, with Devaughn Vele (6.41) and
+Adonai Mitchell (6.36) entering at WR49 and WR50; Dawson Knox (TE45,
+2.05, ankle/knee) comes off, with Max Klare (1.63) entering at TE50;
+Jacob Parrish (DB37 tackle-heavy, 8.65, concussion) comes off, with
+Marques Sigle (8.12) entering at DB50. Doubtful: CeeDee Lamb (WR5,
+concussion), Jalen Carter (DL tackle-heavy, hand/neck), Michael
+Taaffe (DB tackle-heavy, elbow). Cleared from Questionable: Amon-Ra
+St. Brown, Dillon Thieneman, Jacob Rodriguez, Colby Parkinson, Denzel
+Boston. DJ Wonnum is now Questionable (back). Jahmyr Gibbs stays
+Questionable; his injury label is corrected to ankle. Myles Garrett is
+officially OUT (knee) but pool-only, below the DL50 cutoff, so he has
+no board impact. Board: 338 ranked, 332 gradeable, 23 Questionable, 3
+Doubtful. Board of record: week17-immutable-friday-pm-injury-jan01.
+Charts republished in place and verified cell for cell against their
+public dataset.csv files: WR VGJ0S /7/, TE 5mnQ6 /6/, DL XiNpK /5/,
+LB giXnU /8/, DB ZacNm /6/, RB UcpsX /8/ (Gibbs label only); QB
+bP4KN /6/ unchanged. The DB chart was rebuilt from the board of
+record: the Friday-noon /5/ publish had regressed it to a stale
+version still carrying Kyle Hamilton (removed Dec 30) at DB5; /6/
+matches the board.
